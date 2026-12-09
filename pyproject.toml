@@ -1,0 +1,14 @@
+[project]
+name = "taxrag"
+version = "0.1.0"
+description = "RAG over Serbian tax regulations for flat-rate entrepreneurs"
+readme = "README.md"
+authors = [
+    { name = "Mihailo Marcetic", email = "marcetaking@gmail.com" }
+]
+requires-python = ">=3.11"
+dependencies = []
+
+[build-system]
+requires = ["uv_build>=0.10.9,<0.11.0"]
+build-backend = "uv_build"
