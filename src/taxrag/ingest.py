@@ -19,11 +19,12 @@ PARAGRAPH_STYLE = {"pit": "indent", "flat-rate-decree": "indent", "independence-
 CODE_TABLES = {"flat-rate-decree"}
 
 LEFT_MARGIN = 72  # all three PDFs use 72pt (1 inch) margins
+HEADING_X = 130  # centered headings start to the right of this
 FOOTER_Y = 775  # page numbers sit below this
 PARAGRAPH_GAP = 18  # lines inside a paragraph are ~14pt apart
 
 ARTICLE = re.compile(r"^Члан \d+[а-я]?\.?$")
-LIST_ITEM = re.compile(r"^(\d+[.)]|\(\d+\)|[-–•●o\uf0b7]) ")  # \uf0b7: bullet in Word's Symbol font
+LIST_ITEM = re.compile(r"^(\d+[.)]|\(\d+\)|[а-яђјљњћџ]\)|[-–•●o\uf0b7]) ")  # \uf0b7: bullet in Word's Symbol font
 TOC_LEADER = re.compile(r"\.{5,}|…{2,}")
 
 
@@ -38,8 +39,15 @@ def starts_paragraph(prev: Line, line: Line, style: str) -> bool:
     if ARTICLE.match(line.text) or ARTICLE.match(prev.text):
         return True
     if style == "indent":
-        # indented first line or centered heading; or the line after a centered heading
-        return line.x0 > LEFT_MARGIN + 5 or prev.x0 > 130
+        if prev.x0 > HEADING_X and not LIST_ITEM.match(prev.text):
+            return True  # the line after a centered heading
+        if line.x0 <= LEFT_MARGIN + 5:
+            return False
+        if line.x0 > HEADING_X or LIST_ITEM.match(line.text):
+            return True
+        # nested list items wrap to an indented line, so the indent alone is not enough
+        sentence_goes_on = line.text[0].islower() or not prev.text.endswith((".", ";", ":", ")"))
+        return not sentence_goes_on
     if LIST_ITEM.match(line.text):
         return True
     if line.page != prev.page:
