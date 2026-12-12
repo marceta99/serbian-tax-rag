@@ -4,7 +4,7 @@ A RAG system that answers questions from Serbian flat-rate entrepreneurs (pauša
 
 This is a learning project: everything is written by hand (no LangChain or LlamaIndex) and every step is measured on a test set.
 
-**Status:** M0 (setup). Nothing answers questions yet.
+**Status:** M1 (data and parsing). Nothing answers questions yet.
 
 ## How to run
 
@@ -14,6 +14,12 @@ Requires [uv](https://docs.astral.sh/uv/) and Docker.
 uv sync
 Copy-Item .env.example .env
 docker compose up -d
+```
+
+Turn the PDFs in `data/raw/` into `data/processed/docs.jsonl` (about 2 minutes):
+
+```powershell
+uv run python -m taxrag.ingest
 ```
 
 Postgres with pgvector runs on port 5433. `ANTHROPIC_API_KEY` in `.env` is needed from M3 on.

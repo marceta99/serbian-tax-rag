@@ -1,13 +1,17 @@
 """Turn the raw PDFs into clean Latin-script text: one paragraph or table row per line."""
 
+import json
 import re
-import sys
 from pathlib import Path
 from typing import NamedTuple
 
 import pymupdf
 
 from taxrag.normalize import normalize
+from taxrag.sources import SOURCES
+
+RAW = Path("data/raw")
+DOCS = Path("data/processed/docs.jsonl")
 
 # How each PDF marks a new paragraph: "indent" = first line is indented, "gap" = blank space.
 PARAGRAPH_STYLE = {"pit": "indent", "flat-rate-decree": "indent", "independence-test": "gap"}
@@ -160,6 +164,13 @@ def pdf_to_text(path: Path) -> str:
         return normalize("\n".join(parse(doc, style)))
 
 
+def main() -> None:
+    docs = [src | {"text": pdf_to_text(RAW / f"{src['doc_id']}.pdf")} for src in SOURCES]
+    with DOCS.open("w", encoding="utf-8", newline="\n") as f:
+        for doc in docs:
+            f.write(json.dumps(doc, ensure_ascii=False) + "\n")
+            print(f"{doc['doc_id']}: {len(doc['text'].split())} words")
+
+
 if __name__ == "__main__":
-    sys.stdout.reconfigure(encoding="utf-8")
-    print(pdf_to_text(Path(sys.argv[1])))
+    main()
