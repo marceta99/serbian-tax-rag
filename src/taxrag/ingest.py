@@ -1,4 +1,4 @@
-"""Turn the raw PDFs into clean text: one paragraph or table row per line."""
+"""Turn the raw PDFs into clean Latin-script text: one paragraph or table row per line."""
 
 import re
 import sys
@@ -6,6 +6,8 @@ from pathlib import Path
 from typing import NamedTuple
 
 import pymupdf
+
+from taxrag.normalize import normalize
 
 # How each PDF marks a new paragraph: "indent" = first line is indented, "gap" = blank space.
 PARAGRAPH_STYLE = {"pit": "indent", "flat-rate-decree": "indent", "independence-test": "gap"}
@@ -17,7 +19,7 @@ FOOTER_Y = 775  # page numbers sit below this
 PARAGRAPH_GAP = 18  # lines inside a paragraph are ~14pt apart
 
 ARTICLE = re.compile(r"^Члан \d+[а-я]?\.?$")
-LIST_ITEM = re.compile(r"^(\d+[.)]|\(\d+\)|[-–•●o]) ")
+LIST_ITEM = re.compile(r"^(\d+[.)]|\(\d+\)|[-–•●o\uf0b7]) ")  # \uf0b7: bullet in Word's Symbol font
 TOC_LEADER = re.compile(r"\.{5,}|…{2,}")
 
 
@@ -155,7 +157,7 @@ def pdf_to_text(path: Path) -> str:
     style = PARAGRAPH_STYLE[path.stem]
     parse = parse_code_tables if path.stem in CODE_TABLES else parse_columns
     with pymupdf.open(path) as doc:
-        return "\n".join(parse(doc, style))
+        return normalize("\n".join(parse(doc, style)))
 
 
 if __name__ == "__main__":
