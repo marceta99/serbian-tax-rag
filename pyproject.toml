@@ -7,8 +7,15 @@ authors = [
     { name = "Mihailo Marcetic", email = "marcetaking@gmail.com" }
 ]
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+    "pymupdf>=2.2",
+]
 
 [build-system]
 requires = ["uv_build>=0.10.9,<0.11.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
