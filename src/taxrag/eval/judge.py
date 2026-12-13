@@ -20,9 +20,12 @@ The expected answer was checked by a person: trust it over your own knowledge.
 refused: true when the answer says it does not know, or that its sources do not cover the question, \
 and gives no answer. An answer that adds a caveat or advises asking an accountant is not a refusal.
 
+The main point is the part of the expected answer that answers the question asked. The rest of it \
+(exceptions, conditions, legal references) is side details.
+
 correctness, judged only by meaning, not by wording or length:
-- correct: gives the main point of the expected answer and contradicts none of it. Missing side \
-details (an exception, a legal reference) and extra information are fine.
+- correct: gives the main point and contradicts none of the expected answer. Missing side details \
+and extra information are fine.
 - partial: part of the main point is right, but another part that the question asks for is missing \
 or wrong.
 - wrong: the main point is missing or contradicts the expected answer. A different number, rate or \
@@ -64,6 +67,7 @@ def ask_judge(client: Anthropic, system: str, content: str, output: type[Output]
         max_tokens=16000,
         system=system,
         messages=[{"role": "user", "content": content}],
+        output_config={"effort": "high"},  # at medium it misread "less than 70%" as the opposite
         output_format=output,
     )
     if response.parsed_output is None:

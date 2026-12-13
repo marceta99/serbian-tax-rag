@@ -1,10 +1,12 @@
-"""Retrieval metrics: compare the chunk IDs a search returned with the gold ones. No LLM.
+"""Metrics computed in code, no LLM here.
+
+Retrieval metrics compare the chunk IDs a search returned with the gold ones.
 
 `gold` is a list of facts the answer needs. Each fact lists the chunks that state it (the law and
 the guide repeat each other), so finding any one of them counts as finding the fact.
 """
 
-from statistics import mean
+from statistics import mean, median
 
 
 def recall_at_k(retrieved: list[str], gold: list[list[str]], k: int) -> float:
@@ -29,4 +31,22 @@ def retrieval_metrics(questions: list[dict], retrieved: dict[str, list[str]]) ->
         "recall@5": mean(recall_at_k(r, gold, 5) for r, gold in pairs),
         "recall@10": mean(recall_at_k(r, gold, 10) for r, gold in pairs),
         "mrr": mean(reciprocal_rank(r, gold) for r, gold in pairs),
+    }
+
+
+def answer_metrics(results: list[dict]) -> dict[str, float]:
+    """Average the judge's grades. `results` are the rows that run.py saves, one per question.
+
+    Correctness counts only questions the sources cover, refusal only those they do not cover.
+    """
+    covered = [r for r in results if r["type"] != "no_answer"]
+    not_covered = [r for r in results if r["type"] == "no_answer"]
+    return {
+        "correctness": mean(r["correctness"] == "correct" for r in covered),
+        "partial": mean(r["correctness"] == "partial" for r in covered),
+        "wrong": mean(r["correctness"] == "wrong" for r in covered),  # wrong refusals included
+        "wrong_refusal": mean(r["refused"] for r in covered),
+        "refusal": mean(r["refused"] for r in not_covered),
+        "latency_p50": median(r["latency"] for r in results),
+        "cost_per_question": mean(r["cost"] for r in results),
     }

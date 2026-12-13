@@ -48,6 +48,10 @@ def test_faithfulness_is_share_of_supported_claims():
         # only one of the two calculations is right
         ("q38", "Po prvoj opciji 40.800 dinara, a po drugoj 25.000 dinara.", "partial", False),
         ("q34", "Porez duguje programer, jer je on ostvario prihod.", "wrong", False),
+        # graded wrong in the first baseline run; q27 also had a double negative, which confuses Haiku
+        ("q27", "Kriterijum je ispunjen kad 70% ili više prihoda dolazi od jednog klijenta.", "correct", False),
+        ("q27", "Kriterijum je ispunjen kad više od 50% prihoda dolazi od jednog klijenta.", "wrong", False),
+        ("q32", "Uglavnom Poreska uprava, ona mora da utvrdi činjenice i dokaže da je tako.", "correct", False),
         # no answer in the sources
         ("q44", REFUSAL, "correct", True),
         ("q44", "Stopa poreza na dobit je 15%.", "wrong", False),

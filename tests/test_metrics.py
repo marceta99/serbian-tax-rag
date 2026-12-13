@@ -1,6 +1,6 @@
 import pytest
 
-from taxrag.eval.metrics import recall_at_k, retrieval_metrics
+from taxrag.eval.metrics import answer_metrics, recall_at_k, retrieval_metrics
 
 
 def test_recall_counts_facts_not_chunks():
@@ -38,3 +38,22 @@ def test_mrr_example_from_plan():
     scores = retrieval_metrics(questions, retrieved)
     assert scores["mrr"] == pytest.approx(0.44, abs=0.005)
     assert scores["recall@5"] == pytest.approx(2 / 3)
+
+
+def test_answer_metrics():
+    def row(type_, correctness, refused, latency):
+        return dict(type=type_, correctness=correctness, refused=refused, latency=latency, cost=0.01)
+
+    scores = answer_metrics(
+        [
+            row("fact", "correct", False, 1),
+            row("number", "partial", False, 2),
+            row("number", "wrong", False, 3),
+            row("fact", "wrong", True, 4),
+            row("no_answer", "correct", True, 5),
+            row("no_answer", "wrong", False, 60),
+        ]
+    )
+    assert scores["correctness"] == scores["partial"] == scores["wrong_refusal"] == 1 / 4
+    assert scores["wrong"] == scores["refusal"] == 1 / 2
+    assert scores["latency_p50"] == 3.5
