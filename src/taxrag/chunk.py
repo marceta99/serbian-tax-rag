@@ -18,6 +18,11 @@ AMENDMENTS = "\nODREDBE KOJE NISU UŠLE U PREČIŠĆEN TEKST"
 
 
 SECTION = re.compile(r"^(\d(?:\.\d)*)\.? (.+)$")  # "3.1 Opšte napomene", "2. UVOD"
+# Who an article of the law is for. Tagged only when its text clearly limits it, because the search
+# filter hides everything else from the user; all other articles get "all".
+BUSINESS = ["flat_rate", "sole_proprietor"]
+BUSINESS_ARTICLES = "31 32 33 33a 36 38 39 40 41 42 43 46 47 48 49 51".split()
+BOOKKEEPER_ARTICLES = "35 35a 37 37a 37b 37v 43a 44 45 50 93 94 104 111 112".split()
 SMALL_HEADING = re.compile(r"^[A-ZČĆŠŽĐ][^.:;,?!]{0,80}[^.:;,?!)]$")  # "Kriterijum 1"
 
 
@@ -161,10 +166,30 @@ def chunk_guide(doc: dict) -> list[dict]:
     return chunks
 
 
+def applies_to(doc: dict, article: str) -> list[str]:
+    if doc["kind"] == "guide":
+        return [*BUSINESS, "llc"]  # the client (nalogodavac) can be the one who pays the tax
+    if doc["kind"] == "decree" or article in BUSINESS_ARTICLES:
+        return BUSINESS
+    return ["sole_proprietor"] if article in BOOKKEEPER_ARTICLES else ["all"]
+
+
+def metadata(doc: dict, article: str) -> dict:
+    return {
+        "law": doc["title"],
+        "short_name": doc["short_name"],
+        "source_url": doc["source_url"],
+        "gazette": doc["gazette"],
+        "valid_from": doc["valid_from_by_article"].get(article, doc["valid_from"]),
+        "valid_to": None,  # set when a newer version of the text replaces this one
+        "applies_to": applies_to(doc, article),
+    }
+
+
 def main() -> None:
     docs = [json.loads(line) for line in DOCS.open(encoding="utf-8")]
     chunks = [
-        chunk
+        chunk | metadata(doc, chunk["article"])
         for doc in docs
         for chunk in (chunk_guide(doc) if doc["kind"] == "guide" else chunk_law(doc))
     ]

@@ -1,4 +1,4 @@
-from taxrag.chunk import chunk_guide, chunk_law, split_long_paragraph
+from taxrag.chunk import chunk_guide, chunk_law, metadata, split_long_paragraph
 
 
 def law(text: str) -> dict:
@@ -54,3 +54,17 @@ def test_guide_is_split_by_numbered_headings():
         ("guide-4.3.1", "Primena testa – Kriterijum 1"),
     ]
     assert chunks[1]["text"].endswith("proverava:\n1. Da li je određeno radno vreme?")
+
+
+def test_metadata_depends_on_the_article():
+    doc = law("") | {
+        "source_url": "https://example.rs",
+        "gazette": None,
+        "valid_from": "2026-01-01",
+        "valid_from_by_article": {"33a": "2027-01-01"},
+    }
+    assert metadata(doc, "33a")["valid_from"] == "2027-01-01"
+    assert metadata(doc, "40")["valid_from"] == "2026-01-01"
+    assert metadata(doc, "40")["applies_to"] == ["flat_rate", "sole_proprietor"]
+    assert metadata(doc, "50")["applies_to"] == ["sole_proprietor"]
+    assert metadata(doc, "85")["applies_to"] == ["all"]
