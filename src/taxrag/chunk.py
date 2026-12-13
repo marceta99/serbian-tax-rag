@@ -21,8 +21,8 @@ SECTION = re.compile(r"^(\d(?:\.\d)*)\.? (.+)$")  # "3.1 Opšte napomene", "2. U
 # Who an article of the law is for. Tagged only when its text clearly limits it, because the search
 # filter hides everything else from the user; all other articles get "all".
 BUSINESS = ["flat_rate", "sole_proprietor"]
-BUSINESS_ARTICLES = "31 32 33 33a 36 38 39 40 41 42 43 46 47 48 49 51".split()
-BOOKKEEPER_ARTICLES = "35 35a 37 37a 37b 37v 43a 44 45 50 93 94 104 111 112".split()
+BUSINESS_ARTICLES = "31 32 33 33a 36 38 39 40 41 42 43 46 47 48 49 51 93 94".split()
+BOOKKEEPER_ARTICLES = "35 35a 37 37a 37b 37v 43a 44 45 50 104 111 112".split()
 SMALL_HEADING = re.compile(r"^[A-ZČĆŠŽĐ][^.:;,?!]{0,80}[^.:;,?!)]$")  # "Kriterijum 1"
 
 
