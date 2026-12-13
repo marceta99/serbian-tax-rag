@@ -1,4 +1,4 @@
-from taxrag.chunk import chunk_law, split_long_paragraph
+from taxrag.chunk import chunk_guide, chunk_law, split_long_paragraph
 
 
 def law(text: str) -> dict:
@@ -39,3 +39,18 @@ def test_split_list_keeps_its_opening_lines():
     )
     assert [p[0] for p in parts] == ["Prihodima se smatraju:"] * 2
     assert parts[1][1] == "17) ako je ispunjeno pet kriterijuma:"
+
+
+def test_guide_is_split_by_numbered_headings():
+    text = (
+        "NASLOVNA STRANA\n1. TEKST ZAKONA\n1.1 Član 85\nStari tekst.\n"
+        "4. PRIMENA\nČLANA 85\n4.3 Primena testa\nUvod.\n4.3.1 Kriterijum 1\nRadno vreme\n"
+        "Inspektor proverava:\n1. Da li je određeno radno vreme?"
+    )
+    doc = {"doc_id": "guide", "short_name": "Uputstvo", "kind": "guide", "text": text}
+    chunks = chunk_guide(doc)
+    assert [(c["id"], c["title"]) for c in chunks] == [
+        ("guide-4.3", "PRIMENA ČLANA 85 – Primena testa"),
+        ("guide-4.3.1", "Primena testa – Kriterijum 1"),
+    ]
+    assert chunks[1]["text"].endswith("proverava:\n1. Da li je određeno radno vreme?")

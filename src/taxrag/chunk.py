@@ -1,4 +1,4 @@
-"""Split the documents into chunks: one chunk = one article, long articles by paragraph (stav)."""
+"""Split the documents into chunks: laws by article, the guide by heading, long ones by paragraph."""
 
 import json
 import re
@@ -10,11 +10,15 @@ CHUNKS = Path("data/processed/chunks.jsonl")
 MAX_WORDS = 400
 
 ARTICLE = re.compile(r"^(?:Član (\d+[a-zčćšžđ]?)\.?|PRILOG (\d+))$")
-NOT_A_NEW_PARAGRAPH = re.compile(r"^(\d+[.)]|\(\d+\)|[a-zčćšžđ]|[-–•]|\d{4} |Šifra\b)")
+NOT_A_NEW_PARAGRAPH = re.compile(r"^(\d+[.)]|\(\d+\)|[a-zčćšžđ]|[-–•]|\d{4} |\d{1,2} [A-ZČĆŠŽĐ]|Šifra\b)")
 REPEALED = re.compile(r"^(Brisan|Prestao da važi)\b")
 # The law PDF ends with transitional provisions of its old amendments. They reuse article numbers
 # (there are three "Član 40") and quote outdated amounts, so they are left out.
 AMENDMENTS = "\nODREDBE KOJE NISU UŠLE U PREČIŠĆEN TEKST"
+
+
+SECTION = re.compile(r"^(\d(?:\.\d)*)\.? (.+)$")  # "3.1 Opšte napomene", "2. UVOD"
+SMALL_HEADING = re.compile(r"^[A-ZČĆŠŽĐ][^.:;,?!]{0,80}[^.:;,?!)]$")  # "Kriterijum 1"
 
 
 def words(lines: list[str]) -> int:
@@ -49,7 +53,8 @@ def split_paragraphs(lines: list[str]) -> list[list[str]]:
     """Group lines into paragraphs (stav); list items and table rows stay with their paragraph."""
     paragraphs: list[list[str]] = []
     for line in lines:
-        if paragraphs and NOT_A_NEW_PARAGRAPH.match(line):
+        after_heading = paragraphs and SMALL_HEADING.match(paragraphs[-1][-1])
+        if paragraphs and (after_heading or NOT_A_NEW_PARAGRAPH.match(line)):
             paragraphs[-1].append(line)
         else:
             paragraphs.append([line])
@@ -108,9 +113,61 @@ def chunk_law(doc: dict) -> list[dict]:
     return chunks
 
 
+def split_sections(text: str) -> list[tuple[str, str, list[str]]]:
+    """Return (number, title, lines) for every numbered heading of the guide. The title includes
+    the parent's, because "Kriterijum 1" or "Opšte napomene" alone says nothing.
+    """
+    sections: list[tuple[str, str, list[str]]] = []
+    titles: dict[str, str] = {}
+    number = ""
+    for line in text.split("\n"):
+        match = SECTION.match(line)
+        if match and ("." in match[1] or match[2].isupper()):
+            number = match[1]
+            if number in titles:  # the guide misprints 6.3.2 as a second 6.2.2
+                number = "6.3.2"
+            titles[number] = match[2]
+        elif number and "." not in number and line.isupper() and not sections[-1][2]:
+            titles[number] += f" {line}"  # chapter titles wrap to a second line
+            sections.pop()
+        else:
+            if number and line.strip("*"):  # no number yet = cover page
+                sections[-1][2].append(line)
+            continue
+        parent = titles.get(number.rpartition(".")[0])
+        title = f"{parent} – {titles[number]}" if parent else titles[number]
+        sections.append((number, title, []))
+    return sections
+
+
+def chunk_guide(doc: dict) -> list[dict]:
+    chunks = []
+    for number, title, lines in split_sections(doc["text"]):
+        # Chapter 1 only quotes the law, as it was in 2020; the current text is in the law itself.
+        if not lines or number.startswith("1"):
+            continue
+        parts = split_article(lines)
+        for i, (_, part) in enumerate(parts, start=1):
+            chunks.append(
+                {
+                    "id": f"{doc['doc_id']}-{number}" + (f"-{i}" if len(parts) > 1 else ""),
+                    "doc_id": doc["doc_id"],
+                    "article": number,
+                    "paragraph": None,
+                    "title": title,
+                    "text": f"{doc['short_name']}, odeljak {number} ({title}):\n" + "\n".join(part),
+                }
+            )
+    return chunks
+
+
 def main() -> None:
     docs = [json.loads(line) for line in DOCS.open(encoding="utf-8")]
-    chunks = [c for doc in docs if doc["kind"] in ("law", "decree") for c in chunk_law(doc)]
+    chunks = [
+        chunk
+        for doc in docs
+        for chunk in (chunk_guide(doc) if doc["kind"] == "guide" else chunk_law(doc))
+    ]
     with CHUNKS.open("w", encoding="utf-8", newline="\n") as f:
         for chunk in chunks:
             f.write(json.dumps(chunk, ensure_ascii=False) + "\n")
