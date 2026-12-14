@@ -11,6 +11,9 @@ __pycache__/
 logs/*
 !logs/.gitkeep
 
+# computed from chunks.jsonl
+data/processed/embeddings.npz
+
 # model cache
 .cache/
 models/
