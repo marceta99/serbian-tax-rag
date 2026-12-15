@@ -1,6 +1,7 @@
 """Run the test set through one version of the system and save the graded answers.
 
-uv run python -m taxrag.eval.run --mode baseline
+uv run python -m taxrag.eval.run --mode baseline   (Claude alone, M3)
+uv run python -m taxrag.eval.run --mode v1         (bge-m3 + numpy + Claude, M4)
 Add --regrade after changing the judge: it grades the saved answers again and asks only
 the questions whose text has changed.
 """
@@ -13,20 +14,54 @@ from pathlib import Path
 from anthropic import Anthropic
 from dotenv import load_dotenv
 
-from taxrag.answer import RULES, ask, today
-from taxrag.eval.judge import grade_answer
-from taxrag.eval.metrics import answer_metrics
+from taxrag.answer import RULES, ask, rag_prompt, today
+from taxrag.embed import BgeM3Embedder, chunk_vectors, load_chunks
+from taxrag.eval.judge import check_faithfulness, faithfulness, grade_answer
+from taxrag.eval.metrics import answer_metrics, retrieval_metrics
+from taxrag.store_numpy import search
 
 TESTSET = Path("eval/testset.jsonl")
 RESULTS = Path("eval/results")
+RETRIEVED = 10  # saved for recall@10; only the first TOP_K go to Claude
+TOP_K = 5
+CHUNKS_BY_ID = {chunk["id"]: chunk for chunk in load_chunks()}
 
 
-def baseline(client: Anthropic, question: dict) -> dict:
+def baseline(questions: list[dict]):
     """Claude from its own knowledge, without RAG."""
-    return ask(client, RULES.format(today=today()), question["question"], question["status"])
+
+    def answer(client: Anthropic, question: dict) -> dict:
+        return ask(client, RULES.format(today=today()), question["question"], question["status"])
+
+    return answer
 
 
-MODES = {"baseline": (baseline, "m3-baseline")}
+def v1(questions: list[dict]):
+    """bge-m3 vectors, numpy cosine search, Claude answers from the top 5 chunks.
+
+    All questions are searched first, in one batch: the model is loaded once and the threads
+    that call Claude do not fight over the CPU. Latency is therefore Claude's alone, without
+    the search (about 0.5 s per question).
+    """
+    chunks = list(CHUNKS_BY_ID.values())
+    embedder = BgeM3Embedder()
+    vectors = chunk_vectors(embedder, [chunk["text"] for chunk in chunks])
+    queries = embedder.embed([q["question"] for q in questions])
+    found = {
+        q["id"]: [chunks[row]["id"] for row, _ in search(vectors, query, RETRIEVED)]
+        for q, query in zip(questions, queries, strict=True)
+    }
+
+    def answer(client: Anthropic, question: dict) -> dict:
+        retrieved = found[question["id"]]
+        top = [CHUNKS_BY_ID[chunk_id] for chunk_id in retrieved[:TOP_K]]
+        result = ask(client, rag_prompt(top), question["question"], question["status"])
+        return result | {"retrieved": retrieved}
+
+    return answer
+
+
+MODES = {"baseline": (baseline, "m3-baseline"), "v1": (v1, "m4")}
 
 
 def main() -> None:
@@ -34,27 +69,39 @@ def main() -> None:
     parser.add_argument("--mode", choices=MODES, required=True)
     parser.add_argument("--regrade", action="store_true")
     args = parser.parse_args()
-    answer, name = MODES[args.mode]
+    setup, name = MODES[args.mode]
     path = RESULTS / f"{name}.json"
 
     load_dotenv()
     client = Anthropic()
     questions = [json.loads(line) for line in TESTSET.open(encoding="utf-8")]
 
+    answer = setup(questions)
+
     saved = {}
     if args.regrade:
         rows = json.loads(path.read_text(encoding="utf-8"))["results"]
-        saved = {row["question"]: {k: row[k] for k in ("answer", "latency", "cost")} for row in rows}
+        keys = ("answer", "latency", "cost", "retrieved")
+        saved = {row["question"]: {k: row[k] for k in keys if k in row} for row in rows}
 
     def run(question: dict) -> dict:
         result = saved.get(question["question"]) or answer(client, question)
         grade = grade_answer(client, question, result["answer"])
-        return question | result | grade.model_dump()
+        row = question | result | grade.model_dump()
+        if "retrieved" in result:  # did the answer stick to the chunks Claude was given?
+            sources = [CHUNKS_BY_ID[chunk_id]["text"] for chunk_id in result["retrieved"][:TOP_K]]
+            claims = check_faithfulness(client, result["answer"], sources)
+            row |= {"faithfulness": faithfulness(claims), "claims": [c.model_dump() for c in claims]}
+        return row
 
     with ThreadPoolExecutor(max_workers=5) as pool:
         results = list(pool.map(run, questions))
 
     summary = answer_metrics(results)
+    if "retrieved" in results[0]:
+        summary |= retrieval_metrics(questions, {r["id"]: r["retrieved"] for r in results})
+        scores = [r["faithfulness"] for r in results if r["faithfulness"] is not None]
+        summary["faithfulness"] = sum(scores) / len(scores)
     RESULTS.mkdir(exist_ok=True)
     path.write_text(
         json.dumps({"summary": summary, "results": results}, ensure_ascii=False, indent=2) + "\n",

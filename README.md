@@ -4,7 +4,7 @@ A RAG system that answers questions from Serbian flat-rate entrepreneurs (pauša
 
 This is a learning project: everything is written by hand (no LangChain or LlamaIndex) and every step is measured on a test set.
 
-**Status:** M3 (test set and eval). The baseline is measured; there is no search or RAG yet.
+**Status:** M4 (first RAG): bge-m3 vectors, numpy cosine search and Claude Sonnet, measured against the baseline.
 
 ## How to run
 
@@ -28,10 +28,23 @@ Split them into `data/processed/chunks.jsonl`:
 uv run python -m taxrag.chunk
 ```
 
-Run the test set (calls the paid API, about $0.60; results go to `eval/results/`):
+Compute the vectors of all chunks (downloads bge-m3, about 2.3 GB, once; then about 15 minutes on CPU):
+
+```powershell
+uv run python -m taxrag.embed
+```
+
+Ask a question; it prints the chunks it found and the answer:
+
+```powershell
+uv run taxrag ask "Koliki je limit za paušal?" --status flat_rate
+```
+
+Run the test set (calls the paid API, about $0.60 for the baseline and $1.20 for v1; results go to `eval/results/`):
 
 ```powershell
 uv run python -m taxrag.eval.run --mode baseline
+uv run python -m taxrag.eval.run --mode v1
 ```
 
 Postgres with pgvector runs on port 5433. `ANTHROPIC_API_KEY` in `.env` is needed from M3 on.
@@ -41,9 +54,13 @@ Postgres with pgvector runs on port 5433. `ANTHROPIC_API_KEY` in `.env` is neede
 | Milestone | recall@5 | recall@10 | MRR | Correctness | Faithfulness | Refusal | Latency p50 | Cost/question |
 |---|---|---|---|---|---|---|---|---|
 | M3 baseline (Claude Sonnet, no RAG) | – | – | – | 29% | – | 29% | 12.6 s | $0.0135 |
+| M4 v1 (bge-m3 + numpy top 5 + Claude Sonnet) | 0.83 | 0.89 | 0.61 | 82% | 0.92 | 100% | 5.5 s | $0.0153 |
 
 The [test set](eval/testset.jsonl) has 45 questions: 38 that the sources answer and 7 that they do not.
 
 - **Correctness:** share of the 38 answered correctly, graded by Claude Haiku. Partly right answers do not count (baseline: 13% partial, 58% wrong; 9 of those 22 wrong ones said "I don't know").
 - **Refusal:** share of the 7 where the system says it does not know. For the baseline this is not a fault: it has no sources, and it may know the answer from elsewhere.
+- **recall@k, MRR:** over the 38 answered questions; a question needs every fact in its `gold_chunks`. Only the top 5 go to Claude.
+- **Faithfulness:** share of the answer's claims that the chunks given to Claude support, graded by Claude Haiku; refusals are left out.
+- **Latency:** Claude's answer only. The search adds about 0.5 s; the CLI also loads the model, about a minute.
 - **Precision:** grading the same answers again moves 1 or 2 borderline grades, so differences under about 5 points mean nothing.
