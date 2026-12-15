@@ -7,58 +7,23 @@ the questions whose text has changed.
 
 import argparse
 import json
-import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from anthropic import Anthropic
 from dotenv import load_dotenv
 
+from taxrag.answer import RULES, ask, today
 from taxrag.eval.judge import grade_answer
 from taxrag.eval.metrics import answer_metrics
 
 TESTSET = Path("eval/testset.jsonl")
 RESULTS = Path("eval/results")
 
-ANSWER_MODEL = "claude-sonnet-5-5"
-INPUT_PRICE, OUTPUT_PRICE = 2 / 1_000_000, 10 / 1_000_000  # dollars per token
-
-STATUS = {
-    "flat_rate": "paušalac",
-    "sole_proprietor": "preduzetnik",
-    "freelancer": "frilenser (fizičko lice)",
-    "llc": "vlasnik DOO",
-}
-# The same rules RAG will get, only without the sources, so the comparison is fair.
-BASELINE_PROMPT = """\
-You answer questions about Serbian tax law. Today is {today}; answer by the law in force now.
-Answer in Serbian (Latin script), briefly: the direct answer first, then only what the person needs \
-to know. If you do not know or are not sure, say that you do not know instead of guessing."""
-
 
 def baseline(client: Anthropic, question: dict) -> dict:
     """Claude from its own knowledge, without RAG."""
-    start = time.perf_counter()
-    response = client.messages.create(
-        model=ANSWER_MODEL,
-        max_tokens=16000,
-        system=BASELINE_PROMPT.format(today=time.strftime("%Y-%m-%d")),
-        messages=[
-            {
-                "role": "user",
-                "content": f"Moj status: {STATUS[question['status']]}\n{question['question']}",
-            }
-        ],
-    )
-    latency = time.perf_counter() - start
-    if response.stop_reason != "end_turn":
-        raise RuntimeError(f"{question['id']}: no full answer, {response.stop_reason}")
-    usage = response.usage
-    return {
-        "answer": "".join(block.text for block in response.content if block.type == "text"),
-        "latency": round(latency, 2),
-        "cost": usage.input_tokens * INPUT_PRICE + usage.output_tokens * OUTPUT_PRICE,
-    }
+    return ask(client, RULES.format(today=today()), question["question"], question["status"])
 
 
 MODES = {"baseline": (baseline, "m3-baseline")}
