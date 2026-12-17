@@ -2,7 +2,7 @@ import numpy as np
 import psycopg
 import pytest
 
-from taxrag.store import connect, create_schema, load
+from taxrag.store import connect, create_schema, load, search
 
 
 @pytest.fixture
@@ -22,10 +22,10 @@ def conn():
         c.commit()
 
 
-def fake_chunk(id: str) -> dict:
+def fake_chunk(id: str, **fields) -> dict:
     return {"id": id, "doc_id": "pit", "law": "Zakon", "short_name": "ZPDG", "article": "1", "paragraph": None,
             "title": None, "text": f"tekst {id}", "source_url": "https://x", "gazette": None,
-            "valid_from": "2026-01-01", "valid_to": None, "applies_to": ["flat_rate"]}
+            "valid_from": "2026-01-01", "valid_to": None, "applies_to": ["flat_rate"]} | fields
 
 
 def test_schema_creates_chunks_table_with_hnsw_index(conn):
@@ -49,3 +49,22 @@ def test_load_replaces_table_with_chunks_and_vectors(conn):
     assert [r[0] for r in rows] == ["a", "b"]
     assert rows[0][1] == ["flat_rate"]
     assert rows[1][2].startswith("[0,1,0")
+
+
+def test_search_keeps_only_chunks_for_status_and_in_force(conn):
+    create_schema(conn)
+    chunks = [
+        fake_chunk("flat"),
+        fake_chunk("llc", applies_to=["llc"]),
+        fake_chunk("everyone", applies_to=["all"]),
+        fake_chunk("expired", valid_to="2020-01-01"),
+        fake_chunk("future", valid_from="2999-01-01"),
+    ]
+    vectors = np.zeros((5, 1024))
+    vectors[:, 0] = [1.0, 1.0, 0.6, 1.0, 1.0]
+    vectors[:, 1] = [0.0, 0.0, 0.8, 0.0, 0.0]
+    load(conn, chunks, vectors)
+
+    hits = search(conn, np.eye(1, 1024)[0], k=10, status="flat_rate")
+    assert [id for id, _ in hits] == ["flat", "everyone"]
+    assert [score for _, score in hits] == pytest.approx([1.0, 0.6])

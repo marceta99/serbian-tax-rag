@@ -65,6 +65,27 @@ def load(conn: psycopg.Connection, chunks: list[dict], vectors: np.ndarray) -> N
     conn.commit()
 
 
+def search(conn: psycopg.Connection, query: np.ndarray, k: int, status: str) -> list[tuple[str, float]]:
+    """(chunk id, cosine) of the k chunks closest to `query`, best first, among those that
+    apply to `status` (or to everyone) and are in force today.
+    """
+    # Without this HNSW takes its ~40 nearest rows and only then filters, so a filter could leave fewer than k.
+    conn.execute("SET hnsw.iterative_scan = strict_order")
+    rows = conn.execute(
+        """
+        SELECT id, 1 - (embedding <=> %(q)s::vector) AS score
+        FROM chunks
+        WHERE applies_to && ARRAY[%(status)s, 'all']
+          AND valid_from <= current_date
+          AND (valid_to IS NULL OR valid_to > current_date)
+        ORDER BY embedding <=> %(q)s::vector
+        LIMIT %(k)s
+        """,
+        {"q": str(query.tolist()), "status": status, "k": k},
+    ).fetchall()
+    return [(id, float(score)) for id, score in rows]
+
+
 def main() -> None:
     from taxrag.embed import BgeM3Embedder, chunk_vectors, load_chunks  # slow model import
 
