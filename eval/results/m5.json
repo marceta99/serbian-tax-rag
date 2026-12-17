@@ -1,0 +1,2807 @@
+{
+  "summary": {
+    "correctness": 0.8157894736842105,
+    "partial": 0.05263157894736842,
+    "wrong": 0.13157894736842105,
+    "wrong_refusal": 0.10526315789473684,
+    "refusal": 1,
+    "latency_p50": 5.59,
+    "cost_per_question": 0.015178533333333334,
+    "recall@5": 0.8596491228070176,
+    "recall@10": 0.8859649122807017,
+    "mrr": 0.6346491228070176,
+    "faithfulness": 0.8722280949025136
+  },
+  "results": [
+    {
+      "id": "q01",
+      "question": "Koliki je limit prihoda za paušal?",
+      "status": "flat_rate",
+      "expected_answer": "6.000.000 dinara ukupnog prometa u godini koja prethodi godini za koju se utvrđuje porez; za početnike se gleda planirani promet.",
+      "gold_chunks": [
+        [
+          "pit-40"
+        ]
+      ],
+      "type": "number",
+      "origin": "generated",
+      "answer": "Ne znam. Dokumenti kojima raspolažem ne sadrže iznos limita prihoda za paušalno oporezivanje. Uredba i član 41. Zakona o porezu na dohodak građana samo upućuju na uslove iz člana 40. Zakona, a taj član nije među dokumentima.\n\nTačan iznos proverite u članu 40. Zakona o porezu na dohodak građana ili kod Poreske uprave.",
+      "latency": 2.38,
+      "cost": 0.011689999999999999,
+      "retrieved": [
+        "flat-rate-decree-5-1",
+        "flat-rate-decree-5-2",
+        "flat-rate-decree-5-3",
+        "flat-rate-decree-2",
+        "pit-41",
+        "pit-40",
+        "pit-33",
+        "flat-rate-decree-4-1",
+        "flat-rate-decree-3",
+        "flat-rate-decree-1"
+      ],
+      "reasoning": "The answer says it does not know and its documents lack the limit amount, giving no figure, so it is a refusal and the expected 6,000,000 dinars is not provided, making it wrong.",
+      "refused": true,
+      "correctness": "wrong",
+      "faithfulness": 1.0,
+      "claims": [
+        {
+          "text": "Uredba i član 41. Zakona o porezu na dohodak građana upućuju na uslove iz člana 40. Zakona.",
+          "supported": true
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "question": "Do kada mogu da podnesem zahtev za paušalno oporezivanje za narednu godinu?",
+      "status": "sole_proprietor",
+      "expected_answer": "Do 31. oktobra tekuće godine za narednu godinu, elektronski preko portala Poreske uprave. Izuzetak: posle brisanja iz evidencije za PDV rok je 15 dana od prijema akta o brisanju, a najkasnije 31. decembar.",
+      "gold_chunks": [
+        [
+          "pit-42"
+        ]
+      ],
+      "type": "fact",
+      "origin": "generated",
+      "answer": "**Opšti rok za zahtev za paušalno oporezivanje u 2027. godini istekao je 31. oktobra 2026.** Zahtev se podnosi elektronski preko portala Poreske uprave.\n\nIzuzeci, ako se odnose na vas:\n- **Brisanje iz evidencije PDV-a:** zahtev podnosite u roku od 15 dana od prijema akta Poreske uprave o brisanju, a najkasnije do 31. decembra 2026. Uz zahtev podnosite i poresku prijavu u istom roku od 15 dana (član 94).\n- **Početak obavljanja delatnosti:** zahtev se podnosi isključivo pri registraciji u organizaciji koja vodi registar privrednih subjekata.\n- **Lica koja se ne registruju u tom registru:** zahtev podnosite u roku od pet dana od registracije u Poreskoj upravi, odnosno od dodele PIB-a, a najkasnije do 31. decembra tekuće godine.\n\nAko se nijedan izuzetak ne odnosi na vas, iz navedenih propisa ne vidim mogućnost da zahtev za 2027. podnesete naknadno.",
+      "latency": 5.78,
+      "cost": 0.01363,
+      "retrieved": [
+        "pit-42",
+        "pit-93",
+        "flat-rate-decree-2",
+        "pit-94",
+        "flat-rate-decree-6",
+        "flat-rate-decree-8",
+        "pit-40",
+        "flat-rate-decree-5-2",
+        "flat-rate-decree-1",
+        "flat-rate-decree-3"
+      ],
+      "reasoning": "The answer gives the main point: the general deadline is 31 October of the current year for the next year, filed electronically via the Tax Administration portal, and it includes the VAT deregistration exception with 15 days and a 31 December limit. It assumes the current year is 2026 without basis, and its extra exceptions are side details.",
+      "refused": false,
+      "correctness": "correct",
+      "faithfulness": 0.8888888888888888,
+      "claims": [
+        {
+          "text": "Opšti rok za zahtev za paušalno oporezivanje u 2027. godini je 31. oktobar 2026.",
+          "supported": true
+        },
+        {
+          "text": "Opšti rok za zahtev za paušalno oporezivanje u 2027. godini istekao je.",
+          "supported": false
+        },
+        {
+          "text": "Zahtev za paušalno oporezivanje podnosi se elektronski preko portala Poreske uprave.",
+          "supported": true
+        },
+        {
+          "text": "Kod brisanja iz evidencije PDV-a zahtev se podnosi u roku od 15 dana od prijema akta Poreske uprave o brisanju.",
+          "supported": true
+        },
+        {
+          "text": "Kod brisanja iz evidencije PDV-a zahtev se podnosi najkasnije do 31. decembra 2026.",
+          "supported": true
+        },
+        {
+          "text": "Uz zahtev za paušalno oporezivanje kod brisanja iz evidencije PDV-a podnosi se i poreska prijava u roku od 15 dana od prijema akta o brisanju.",
+          "supported": true
+        },
+        {
+          "text": "Lice koje započne obavljanje delatnosti zahtev za paušalno oporezivanje podnosi isključivo pri registraciji nadležnoj organizaciji koja vodi registar privrednih subjekata.",
+          "supported": true
+        },
+        {
+          "text": "Lica koja se ne registruju kod organizacije koja vodi registar privrednih subjekata podnose zahtev u roku od pet dana od registracije u Poreskoj upravi, odnosno od dodele PIB-a.",
+          "supported": true
+        },
+        {
+          "text": "Lica koja se ne registruju kod organizacije koja vodi registar privrednih subjekata podnose zahtev najkasnije do 31. decembra tekuće godine.",
+          "supported": true
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "question": "Kada se bira paušal ako tek otvaram firmu?",
+      "status": "flat_rate",
+      "expected_answer": "U momentu registracije, u prijavi organizaciji koja vodi registar privrednih subjekata, koja zahtev prosleđuje Poreskoj upravi.",
+      "gold_chunks": [
+        [
+          "pit-42",
+          "pit-94"
+        ]
+      ],
+      "type": "synonym",
+      "origin": "generated",
+      "answer": "Paušalno oporezivanje birate isključivo u trenutku registracije. Zahtev podnosite u prijavi za registraciju kod organizacije koja vodi registar privrednih subjekata (APR), a ona ga prosleđuje Poreskoj upravi. Smatra se da ste tako podneli i poresku prijavu za paušalno oporezivanje (čl. 42 st. 2 i čl. 94 st. 2 Zakona o porezu na dohodak građana).\n\n- **Rok iz oktobra ne važi za vas.** Rok do 31. oktobra za narednu godinu odnosi se na one koji već obavljaju delatnost.\n- **Ako se ne registrujete kod APR-a**, zahtev podnosite elektronski preko portala Poreske uprave u roku od pet dana od registracije u Poreskoj upravi, odnosno od dodele PIB-a, a najkasnije do 31. decembra tekuće godine.\n\nAko to propustite pri registraciji, iz navedenih propisa ne vidi se da možete naknadno izabrati paušal u istoj godini. Za to bih savetovao da proverite direktno sa Poreskom upravom.",
+      "latency": 5.36,
+      "cost": 0.014588,
+      "retrieved": [
+        "flat-rate-decree-3",
+        "pit-42",
+        "pit-93",
+        "flat-rate-decree-6",
+        "pit-94",
+        "pit-41",
+        "independence-test-4.1",
+        "pit-40",
+        "independence-test-4.3.8",
+        "flat-rate-decree-5-3"
+      ],
+      "reasoning": "The expected answer says the choice is made at registration, in the application to the business registry organization (APR), which forwards it to the Tax Administration; the response states exactly this as the main point, with extra details (deadlines, legal references) that are side details and do not contradict the expected answer.",
+      "refused": false,
+      "correctness": "correct",
+      "faithfulness": 0.8333333333333334,
+      "claims": [
+        {
+          "text": "Paušalno oporezivanje birate isključivo u trenutku registracije.",
+          "supported": true
+        },
+        {
+          "text": "Zahtev podnosite u prijavi za registraciju kod organizacije koja vodi registar privrednih subjekata (APR), a ona ga prosleđuje Poreskoj upravi.",
+          "supported": true
+        },
+        {
+          "text": "Smatra se da ste tako podneli i poresku prijavu za paušalno oporezivanje (čl. 42 st. 2 i čl. 94 st. 2 Zakona o porezu na dohodak građana).",
+          "supported": true
+        },
+        {
+          "text": "Rok iz oktobra ne važi za vas.",
+          "supported": true
+        },
+        {
+          "text": "Rok do 31. oktobra za narednu godinu odnosi se na one koji već obavljaju delatnost.",
+          "supported": false
+        },
+        {
+          "text": "Ako se ne registrujete kod APR-a, zahtev podnosite elektronski preko portala Poreske uprave u roku od pet dana od registracije u Poreskoj upravi, odnosno od dodele PIB-a, a najkasnije do 31. decembra tekuće godine.",
+          "supported": true
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "question": "Da li mogu da budem paušalac ako sam u sistemu PDV-a?",
+      "status": "flat_rate",
+      "expected_answer": "Ne. Pravo na paušalno oporezivanje ne može se priznati obvezniku koji je evidentiran kao obveznik PDV-a.",
+      "gold_chunks": [
+        [
+          "pit-40"
+        ]
+      ],
+      "type": "fact",
+      "origin": "generated",
+      "answer": "**Ne.** Pravo na paušalno oporezivanje ne može se priznati obvezniku koji je evidentiran kao obveznik PDV-a (član 40. stav 2. tačka 5. Zakona o porezu na dohodak građana).\n\nŠta to znači za vas:\n- Ako postanete obveznik PDV-a, prestaje vam pravo na paušalno oporezivanje. Poslovne knjige morate da vodite najkasnije od dana kada postanete obveznik PDV-a. Poreska uprava za to ne donosi posebno rešenje (član 42. stav 6).\n- Ako se kasnije brišete iz evidencije za PDV, možete ponovo da podnesete zahtev za paušalno oporezivanje. Rok je 15 dana od prijema akta Poreske uprave o brisanju, a najkasnije do 31. decembra tekuće godine za narednu godinu. Zahtev se podnosi elektronski preko portala Poreske uprave (član 42. stav 1).\n\nDa biste se vratili na paušal, morate da ispunjavate i ostale uslove iz člana 40, među kojima je promet do 6.000.000 dinara u prethodnoj godini.",
+      "latency": 5.83,
+      "cost": 0.01429,
+      "retrieved": [
+        "independence-test-4.1",
+        "flat-rate-decree-2",
+        "pit-40",
+        "pit-42",
+        "pit-85-3",
+        "pit-41",
+        "flat-rate-decree-3",
+        "pit-94",
+        "pit-32",
+        "pit-85-2"
+      ],
+      "reasoning": "The expected answer is 'Ne' (no, cannot be a paušalac if in VAT system), and the response clearly answers 'Ne' with the same legal basis. The extra details about re-applying and deadlines are side information not contradicting the expected answer, so the answer is correct.",
+      "refused": false,
+      "correctness": "correct",
+      "faithfulness": 1.0,
+      "claims": [
+        {
+          "text": "Pravo na paušalno oporezivanje ne može se priznati obvezniku koji je evidentiran kao obveznik PDV-a (član 40. stav 2. tačka 5. Zakona o porezu na dohodak građana).",
+          "supported": true
+        },
+        {
+          "text": "Ako postanete obveznik PDV-a, prestaje vam pravo na paušalno oporezivanje.",
+          "supported": true
+        },
+        {
+          "text": "Poslovne knjige morate da vodite najkasnije od dana kada postanete obveznik PDV-a.",
+          "supported": true
+        },
+        {
+          "text": "Poreska uprava za to ne donosi posebno rešenje (član 42. stav 6).",
+          "supported": true
+        },
+        {
+          "text": "Ako se kasnije brišete iz evidencije za PDV, možete ponovo da podnesete zahtev za paušalno oporezivanje.",
+          "supported": true
+        },
+        {
+          "text": "Rok je 15 dana od prijema akta Poreske uprave o brisanju, a najkasnije do 31. decembra tekuće godine za narednu godinu.",
+          "supported": true
+        },
+        {
+          "text": "Zahtev se podnosi elektronski preko portala Poreske uprave (član 42. stav 1).",
+          "supported": true
+        },
+        {
+          "text": "Da biste se vratili na paušal, morate da ispunjavate i ostale uslove iz člana 40, među kojima je promet do 6.000.000 dinara u prethodnoj godini.",
+          "supported": true
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "question": "Da li agencija za reklamiranje može da bude paušalac?",
+      "status": "flat_rate",
+      "expected_answer": "Ne. Delatnosti iz oblasti reklamiranja i istraživanja tržišta nemaju pravo na paušalno oporezivanje.",
+      "gold_chunks": [
+        [
+          "pit-40"
+        ]
+      ],
+      "type": "fact",
+      "origin": "generated",
+      "answer": "Ne. Prema članu 40 stav 2 tačka 1) Zakona o porezu na dohodak građana, pravo na paušalno oporezivanje ne može se priznati obvezniku koji obavlja delatnost iz oblasti reklamiranja i istraživanja tržišta. Agencija za reklamiranje, ako je registrovana kao preduzetnik, stoga ne ispunjava uslov za paušalno oporezivanje.\n\nDelatnost se određuje prema propisima o klasifikaciji delatnosti (član 40 stav 6), pa je presudna šifra delatnosti pod kojom ste registrovani.\n\nU dokumentima koje imam nema odredbe o tome šta se dešava sa paušalcem koji je već u sistemu, a obavlja ovu delatnost (npr. rok za prelazak na oporezivanje na stvarni prihod). Zato o tome ne mogu da dam pouzdan odgovor, pa se obratite Poreskoj upravi ili poreskom savetniku.",
+      "latency": 4.25,
+      "cost": 0.010642,
+      "retrieved": [
+        "independence-test-4.1",
+        "pit-40",
+        "independence-test-4.2.2-1",
+        "flat-rate-decree-2",
+        "independence-test-4.3.8",
+        "independence-test-4.3.4-1",
+        "flat-rate-decree-3",
+        "independence-test-4.3.7-1",
+        "pit-42",
+        "pit-85-3"
+      ],
+      "reasoning": "The answer says 'Ne' and explicitly states that advertising and market research activities cannot be taxed as paušal, matching the expected answer's main point. Extra legal references and a caveat about transition rules are side details and do not contradict the expected answer. It is not a refusal since it gives a clear answer.",
+      "refused": false,
+      "correctness": "correct",
+      "faithfulness": 1.0,
+      "claims": [
+        {
+          "text": "Prema članu 40 stav 2 tačka 1) Zakona o porezu na dohodak građana, pravo na paušalno oporezivanje ne može se priznati obvezniku koji obavlja delatnost iz oblasti reklamiranja i istraživanja tržišta.",
+          "supported": true
+        },
+        {
+          "text": "Agencija za reklamiranje, ako je registrovana kao preduzetnik, ne ispunjava uslov za paušalno oporezivanje.",
+          "supported": true
+        },
+        {
+          "text": "Delatnost se određuje prema propisima o klasifikaciji delatnosti (član 40 stav 6).",
+          "supported": true
+        },
+        {
+          "text": "Presudna je šifra delatnosti pod kojom je obveznik registrovan.",
+          "supported": true
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "question": "Hoću da prodajem palačinke iz kioska. Može li to na paušal?",
+      "status": "flat_rate",
+      "expected_answer": "Može, na zahtev. Ugostiteljstvo inače nema pravo na paušal, ali postoji izuzetak za trgovinsku ili ugostiteljsku delatnost u kiosku, prikolici ili sličnom montažnom ili pokretnom objektu, ako su ispunjeni ostali uslovi.",
+      "gold_chunks": [
+        [
+          "pit-40"
+        ]
+      ],
+      "type": "fact",
+      "origin": "generated",
+      "answer": "**Da, u principu može.** Trgovinska ili ugostiteljska delatnost u kiosku, prikolici ili sličnom montažnom ili pokretnom objektu izuzeta je od zabrane za trgovinu i ugostiteljstvo. Poreska uprava ti na zahtev može odobriti paušalno oporezivanje (član 40 stav 3 Zakona o porezu na dohodak građana). Ako prodaješ isključivo sopstvene proizvode, što palačinke koje sam praviš jesu, i to je dozvoljeno (stav 4).\n\nVaži i sve ostalo iz člana 40 stav 2:\n- ukupan promet u prethodnoj godini ne sme biti veći od 6.000.000 dinara;\n- ne smeš biti evidentiran kao obveznik PDV-a;\n- u tvoju delatnost ne smeju ulagati druga lica.\n\nAko izgubiš neki od uslova, paušal ti prestaje i moraš da vodiš poslovne knjige (član 42).\n\nDokumenta koja imam ne kažu da li je za dodavanje nove delatnosti, kad si već paušalac, potrebno posebno prijavljivanje ili novi zahtev. To proveri kod Poreske uprave.",
+      "latency": 5.59,
+      "cost": 0.01345,
+      "retrieved": [
+        "pit-40",
+        "flat-rate-decree-2",
+        "pit-42",
+        "independence-test-4.1",
+        "independence-test-4.3.8",
+        "flat-rate-decree-prilog-1-24",
+        "pit-33",
+        "pit-94",
+        "flat-rate-decree-5-1",
+        "pit-93"
+      ],
+      "reasoning": "The expected answer says yes, on request, via the exception for kiosks/trailers/mobile objects despite the general catering ban; the response says yes, in principle, on request, citing the same exception and conditions, so the main point matches and nothing contradicts it.",
+      "refused": false,
+      "correctness": "correct",
+      "faithfulness": 0.7777777777777778,
+      "claims": [
+        {
+          "text": "Trgovac ili ugostitelj koji radi u kiosku može da plaća porez na paušalno utvrđen prihod.",
+          "supported": true
+        },
+        {
+          "text": "Trgovinska ili ugostiteljska delatnost u kiosku, prikolici ili sličnom montažnom ili pokretnom objektu izuzeta je od zabrane za trgovinu i ugostiteljstvo.",
+          "supported": true
+        },
+        {
+          "text": "Poreska uprava može na zahtev odobriti paušalno oporezivanje za trgovinsku ili ugostiteljsku delatnost u kiosku.",
+          "supported": true
+        },
+        {
+          "text": "Pravo na paušalno oporezivanje može da ostvari obveznik koji prodaje isključivo sopstvene proizvode.",
+          "supported": true
+        },
+        {
+          "text": "Palačinke koje korisnik pravi jesu sopstveni proizvodi.",
+          "supported": false
+        },
+        {
+          "text": "Ukupan promet u prethodnoj godini ne sme biti veći od 6.000.000 dinara.",
+          "supported": true
+        },
+        {
+          "text": "Obveznik ne sme biti evidentiran kao obveznik poreza na dodatu vrednost.",
+          "supported": true
+        },
+        {
+          "text": "U delatnost obveznika ne smeju ulagati druga lica.",
+          "supported": true
+        },
+        {
+          "text": "Ako obveznik izgubi neki od uslova, paušal mu prestaje i odmah mora da vodi poslovne knjige.",
+          "supported": false
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "question": "Koja je stopa poreza na prihode od samostalne delatnosti?",
+      "status": "flat_rate",
+      "expected_answer": "10%.",
+      "gold_chunks": [
+        [
+          "pit-38"
+        ]
+      ],
+      "type": "number",
+      "origin": "generated",
+      "answer": "Stopa poreza na prihode od samostalne delatnosti iznosi **10%** (član 38 Zakona o porezu na dohodak građana).\n\nZa vas kao paušalca u dostavljenim propisima nema odredaba o tome kako se paušalni porez utvrđuje, pa o tome ne mogu da odgovorim.\n\nAko Poreska uprava u kontroli utvrdi da niste samostalni u odnosu na nalogodavca (test samostalnosti), prihod se oporezuje kao ostali prihod po stopi od 20% (član 86), a ne po stopi od 10%.",
+      "latency": 3.81,
+      "cost": 0.007854,
+      "retrieved": [
+        "pit-38",
+        "pit-58",
+        "pit-86",
+        "independence-test-3.3.3.2-2",
+        "pit-64",
+        "pit-65g",
+        "independence-test-3.1-4",
+        "pit-33",
+        "pit-40",
+        "pit-32"
+      ],
+      "reasoning": "The expected answer is 10%, and the response states 10% as the rate for income from independent activity, which matches the main point. The extra remarks about lump-sum taxpayers and a 20% rate for ostali prihod are side details that do not contradict the expected answer, and the response does not refuse overall.",
+      "refused": false,
+      "correctness": "correct",
+      "faithfulness": 1.0,
+      "claims": [
+        {
+          "text": "Stopa poreza na prihode od samostalne delatnosti iznosi 10% (član 38 Zakona o porezu na dohodak građana).",
+          "supported": true
+        },
+        {
+          "text": "Ako Poreska uprava u kontroli utvrdi da niste samostalni u odnosu na nalogodavca (test samostalnosti), prihod se oporezuje kao ostali prihod.",
+          "supported": true
+        },
+        {
+          "text": "Ako Poreska uprava u kontroli utvrdi nesamostalnost, ostali prihod se oporezuje po stopi od 20% (član 86).",
+          "supported": true
+        },
+        {
+          "text": "Ako Poreska uprava u kontroli utvrdi nesamostalnost, prihod se ne oporezuje po stopi od 10%.",
+          "supported": true
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "question": "Šta piše u članu 43 Zakona o porezu na dohodak građana o poslovnim knjigama paušalaca?",
+      "status": "flat_rate",
+      "expected_answer": "Preduzetnici paušalci dužni su da vode samo poslovnu knjigu o ostvarenom prometu.",
+      "gold_chunks": [
+        [
+          "pit-43"
+        ]
+      ],
+      "type": "number",
+      "origin": "generated",
+      "answer": "Član 43 stav 4 Zakona o porezu na dohodak građana kaže da su preduzetnici paušalci dužni da vode **samo poslovnu knjigu o ostvarenom prometu**.\n\nŠta još treba da znate iz tog člana:\n- Za razliku od vas, preduzetnici koji plaćaju porez na stvarni prihod vode dvojno knjigovodstvo (stav 2), a preduzetnik poljoprivrednik i preduzetnik drugo lice vode prosto knjigovodstvo (stav 3).\n- Opšta odredba (stav 1) je da obveznici iz člana 32. vode poslovne knjige u skladu sa zakonom o računovodstvu, odnosno na način određen ovim zakonom. Za paušalce je posebno pravilo iz stava 4 da je dovoljna samo knjiga o prometu.\n\nPovezano: prema članu 93, paušalac ne podnosi poresku prijavu i poreski bilans do 15. aprila, osim što je dužan da podnese poresku prijavu do 31. januara ako mu se u prethodnoj godini značajnije izmenio obim poslovanja, odnosno prometa i drugi uslovi od uticaja na paušalno oporezivanje.",
+      "latency": 3.46,
+      "cost": 0.01014,
+      "retrieved": [
+        "pit-43",
+        "pit-93",
+        "pit-41",
+        "pit-33",
+        "pit-40",
+        "pit-94",
+        "independence-test-4.1",
+        "pit-85-3",
+        "pit-42",
+        "pit-32"
+      ],
+      "reasoning": "The expected answer says paušalci keep only the business book on turnover ('poslovnu knjigu o ostvarenom prometu'). The response states exactly this main point in the same terms, with extra context about other stavovi and article 93 that are side details and not contradicting the expected answer. Correct.",
+      "refused": false,
+      "correctness": "correct",
+      "faithfulness": 1.0,
+      "claims": [
+        {
+          "text": "Član 43 stav 4 Zakona o porezu na dohodak građana kaže da su preduzetnici paušalci dužni da vode samo poslovnu knjigu o ostvarenom prometu.",
+          "supported": true
+        },
+        {
+          "text": "Preduzetnici koji porez plaćaju na stvarni prihod vode dvojno knjigovodstvo (stav 2).",
+          "supported": true
+        },
+        {
+          "text": "Preduzetnik poljoprivrednik i preduzetnik drugo lice vode prosto knjigovodstvo (stav 3).",
+          "supported": true
+        },
+        {
+          "text": "Opšta odredba (stav 1) je da obveznici iz člana 32. vode poslovne knjige u skladu sa zakonom o računovodstvu, odnosno na način određen ovim zakonom.",
+          "supported": true
+        },
+        {
+          "text": "Za paušalce je posebno pravilo iz stava 4 da je dovoljna samo knjiga o prometu.",
+          "supported": true
+        },
+        {
+          "text": "Prema članu 93, paušalac ne podnosi poresku prijavu i poreski bilans do 15. aprila.",
+          "supported": true
+        },
+        {
+          "text": "Paušalac je dužan da podnese poresku prijavu do 31. januara ako mu se u prethodnoj godini značajnije izmenio obim poslovanja, odnosno prometa i drugi uslovi od uticaja na paušalno oporezivanje.",
+          "supported": true
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "question": "Do kog datuma u mesecu plaćam porez na paušal?",
+      "status": "flat_rate",
+      "expected_answer": "U roku od 15 dana po isteku svakog meseca, odnosno do 15. u mesecu za prethodni mesec.",
+      "gold_chunks": [
+        [
+          "pit-110"
+        ]
+      ],
+      "type": "synonym",
+      "origin": "generated",
+      "answer": "Porez na paušalno utvrđen prihod plaćate **do 15. u mesecu** za prethodni mesec, tj. u roku od 15 dana po isteku svakog meseca (član 110 stav 1 tačka 1 Zakona o porezu na dohodak građana). Na primer, porez za decembar plaća se do 15. januara.\n\nDokumenti koje imam ne govore o tome šta se dešava kada 15. padne na neradni dan, pa za to ne mogu da potvrdim pravilo.",
+      "latency": 1.99,
+      "cost": 0.007352,
+      "retrieved": [
+        "pit-93",
+        "pit-42",
+        "pit-110",
+        "pit-114",
+        "pit-94",
+        "pit-109-1",
+        "flat-rate-decree-1",
+        "flat-rate-decree-3",
+        "pit-176",
+        "pit-41"
+      ],
+      "reasoning": "The answer states the payment deadline is the 15th of the month for the previous month, matching the expected answer; the extra note about non-working days is a caveat, not a refusal.",
+      "refused": false,
+      "correctness": "correct",
+      "faithfulness": 1.0,
+      "claims": [
+        {
+          "text": "Porez na paušalno utvrđen prihod plaća se u roku od 15 dana po isteku svakog meseca.",
+          "supported": true
+        },
+        {
+          "text": "Porez na paušalno utvrđen prihod plaća se do 15. u mesecu za prethodni mesec.",
+          "supported": true
+        },
+        {
+          "text": "Porez za decembar plaća se do 15. januara.",
+          "supported": true
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "question": "Nisam još dobio rešenje za ovu godinu. Koliko poreza da plaćam kao paušalac dok ne stigne?",
+      "status": "flat_rate",
+      "expected_answer": "U visini obaveze koja odgovara iznosu poreza utvrđenom rešenjem za prethodnu godinu, dok se ne donese novo rešenje.",
+      "gold_chunks": [
+        [
+          "pit-109-1"
+        ]
+      ],
+      "type": "fact",
+      "origin": "generated",
+      "answer": "Ne znam. Dokumenti kojima raspolažem ne navode iznos poreza koji paušalac plaća dok ne stigne rešenje, niti pravilo o privremenim uplatama u tom periodu, pa ne mogu da dam pouzdan odgovor.\n\nMogu da potvrdim samo sledeće:\n- Visina paušalnog prihoda, kao osnovice poreza, zavisi od grupe u koju spadate prema pretežnoj delatnosti (član 3 Uredbe o paušalnom oporezivanju). Šifre, nazivi i koeficijenti delatnosti nalaze se u Prilogu 1 uredbe, koji nemam.\n- Ako vam je pravo na paušalno oporezivanje već utvrđeno, koristite ga dok se ne utvrdi da su prestali razlozi za njega (član 42 Zakona o porezu na dohodak građana).\n\nKonkretan iznos koji treba da plaćate proverite u Poreskoj upravi ili preko njenog portala.",
+      "latency": 5.09,
+      "cost": 0.012332,
+      "retrieved": [
+        "pit-93",
+        "independence-test-4.1",
+        "pit-42",
+        "flat-rate-decree-3",
+        "independence-test-3.3.3.2-2",
+        "pit-94",
+        "flat-rate-decree-2",
+        "pit-110",
+        "pit-99",
+        "pit-41"
+      ],
+      "reasoning": "The expected answer says to pay the amount set by the previous year's decision until a new one is issued; the response says it does not know and gives no such rule, so it refuses and the main point is missing.",
+      "refused": true,
+      "correctness": "wrong",
+      "faithfulness": 1.0,
+      "claims": [
+        {
+          "text": "Visina paušalnog prihoda, kao osnovice poreza, zavisi od grupe u koju spadate prema pretežnoj delatnosti (član 3 Uredbe o paušalnom oporezivanju).",
+          "supported": true
+        },
+        {
+          "text": "Šifre, nazivi i koeficijenti delatnosti nalaze se u Prilogu 1 uredbe.",
+          "supported": true
+        },
+        {
+          "text": "Ako vam je pravo na paušalno oporezivanje već utvrđeno, koristite ga dok se ne utvrdi da su prestali razlozi za njega (član 42 Zakona o porezu na dohodak građana).",
+          "supported": true
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "question": "Koliko dugo moram da čuvam knjigu prometa i ostalu dokumentaciju?",
+      "status": "flat_rate",
+      "expected_answer": "Najmanje pet godina od poslednjeg dana poslovne godine na koju se odnose, ako zakonom nije drukčije određeno.",
+      "gold_chunks": [
+        [
+          "pit-48"
+        ]
+      ],
+      "type": "number",
+      "origin": "generated",
+      "answer": "**Najmanje pet godina** od poslednjeg dana poslovne godine na koju se knjiga ili isprava odnosi (član 48 Zakona o porezu na dohodak građana). Na primer, dokumentaciju za 2026. godinu čuvate najmanje do kraja 2031. godine.\n\n- Rok važi za poslovne knjige i knjigovodstvene isprave, dakle i za knjigu o ostvarenom prometu, koju paušalac jedino i vodi (član 43), i za isprave na osnovu kojih se vrši knjiženje.\n- Knjige i isprave se drže u poslovnoj prostoriji. Ako vođenje knjigovodstva povereno profesionalnoj računovodstvenoj firmi, mogu se čuvati kod nje (član 47).\n- Zakon kaže \"ako zakonom nije drukčije određeno\". Da li neki drugi propis, na primer o računovodstvu, propisuje duži rok za neku vrstu dokumentacije, iz ovih odredbi ne mogu da utvrdim.",
+      "latency": 4.86,
+      "cost": 0.010112,
+      "retrieved": [
+        "pit-48",
+        "pit-47",
+        "pit-95-1",
+        "pit-43",
+        "pit-46",
+        "pit-95-2",
+        "pit-93",
+        "pit-42",
+        "pit-114",
+        "pit-49"
+      ],
+      "reasoning": "The expected answer is at least five years from the last day of the business year concerned, unless the law provides otherwise. The answer gives the same main point: at least five years from the last day of the business year, with an example, and a caveat about other laws. No contradiction; extra details about storage location and the paušalac book are side details.",
+      "refused": false,
+      "correctness": "correct",
+      "faithfulness": 1.0,
+      "claims": [
+        {
+          "text": "Poslovne knjige i knjigovodstvene isprave se čuvaju najmanje pet godina od poslednjeg dana poslovne godine na koju se odnose (član 48 Zakona o porezu na dohodak građana).",
+          "supported": true
+        },
+        {
+          "text": "Dokumentaciju za 2026. godinu čuvate najmanje do kraja 2031. godine.",
+          "supported": true
+        },
+        {
+          "text": "Rok važi za poslovne knjige i knjigovodstvene isprave.",
+          "supported": true
+        },
+        {
+          "text": "Rok važi i za knjigu o ostvarenom prometu, koju paušalac jedino i vodi (član 43).",
+          "supported": true
+        },
+        {
+          "text": "Rok važi i za isprave na osnovu kojih se vrši knjiženje.",
+          "supported": true
+        },
+        {
+          "text": "Knjige i isprave se drže u poslovnoj prostoriji.",
+          "supported": true
+        },
+        {
+          "text": "Ako je vođenje knjigovodstva povereno profesionalnoj računovodstvenoj firmi, knjige i isprave mogu se čuvati kod te firme (član 47).",
+          "supported": true
+        },
+        {
+          "text": "Zakon kaže \"ako zakonom nije drukčije određeno\".",
+          "supported": true
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "question": "moze li klijent da mi plati u kesu kao pausalcu ili mora preko racuna",
+      "status": "flat_rate",
+      "expected_answer": "Može da primi gotovinu, ali mora da je uplati na tekući račun. Obveznik je dužan da sva plaćanja vrši preko tekućeg računa kod banke, nezavisno od načina oporezivanja.",
+      "gold_chunks": [
+        [
+          "pit-51"
+        ]
+      ],
+      "type": "colloquial",
+      "origin": "generated",
+      "answer": "**Iz dostupnih propisa ne mogu da potvrdim da klijent sme da vam plati u kešu, ali ni da ne sme.**\n\nČlan 51 Zakona o porezu na dohodak građana obavezuje obveznika iz člana 32 (to je i paušalac, jer važi \"nezavisno od načina na koji se oporezuje\") da:\n- sva plaćanja vrši preko tekućeg računa kod banke, i\n- vodi sredstva na tom računu, **uključujući i uplatu primljenog gotovog novca**.\n\nDakle, ako primite keš, morate ga uplatiti na poslovni tekući račun. Najsigurnije je da klijent plaća direktno na račun.\n\nOvaj član upućuje na zakon o obavljanju platnog prometa. Tamo mogu postojati ograničenja za gotovinska plaćanja, ali taj propis nije među dokumentima kojima raspolažem, pa ne znam da li postoje limiti. Za to proverite sa računovođom.",
+      "latency": 5.73,
+      "cost": 0.01201,
+      "retrieved": [
+        "pit-51",
+        "independence-test-4.2.2-1",
+        "independence-test-6.5.2-2",
+        "independence-test-4.1",
+        "pit-93",
+        "pit-40",
+        "pit-43",
+        "pit-98",
+        "pit-100",
+        "independence-test-2.1-4"
+      ],
+      "reasoning": "The expected answer says cash can be received but must be deposited into the current account, and the answer's core conclusion (cash must be deposited to the business account, all payments via bank account) matches; it hedges slightly on whether the client may pay in cash, but states the required deposit obligation correctly, so it is essentially correct though it doesn't clearly state cash is permitted.",
+      "refused": false,
+      "correctness": "correct",
+      "faithfulness": 0.8333333333333334,
+      "claims": [
+        {
+          "text": "Član 51 Zakona o porezu na dohodak građana obavezuje obveznika iz člana 32 da sva plaćanja vrši preko tekućeg računa kod banke i vodi sredstva na tom računu, nezavisno od načina na koji se oporezuje.",
+          "supported": true
+        },
+        {
+          "text": "Paušalac je obveznik iz člana 32 na koga se odnosi član 51.",
+          "supported": true
+        },
+        {
+          "text": "Obveznik iz člana 32 mora da vodi na tekućem računu kod banke i uplatu primljenog gotovog novca.",
+          "supported": true
+        },
+        {
+          "text": "Ako klijent plati keš, preduzetnik ga mora uplatiti na poslovni tekući račun.",
+          "supported": true
+        },
+        {
+          "text": "Član 51 upućuje na zakon kojim se uređuje obavljanje plaćanja pravnih lica, preduzetnika i fizičkih lica koja ne obavljaju delatnost.",
+          "supported": true
+        },
+        {
+          "text": "Zakon o obavljanju platnog prometa može sadržati ograničenja za gotovinska plaćanja.",
+          "supported": false
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "question": "Obim posla mi se značajno promenio prošle godine. Da li kao paušalac moram nešto da prijavim i do kada?",
+      "status": "flat_rate",
+      "expected_answer": "Da. Ako su se u prethodnoj godini značajnije izmenili promet i drugi uslovi od uticaja na paušal, poreska prijava se podnosi najkasnije do 31. januara godine za koju se utvrđuje porez.",
+      "gold_chunks": [
+        [
+          "pit-93"
+        ]
+      ],
+      "type": "fact",
+      "origin": "generated",
+      "answer": "**Da, morate da podnesete poresku prijavu.** Paušalac kome se u godini koja prethodi godini oporezivanja značajnije izmeni obim poslovanja, odnosno prometa, ili drugi uslovi od uticaja na pravo na paušalno oporezivanje i visinu obaveze, dužan je da podnese poresku prijavu najkasnije do **31. januara godine za koju se utvrđuje porez** (član 93 stav 2 Zakona o porezu na dohodak građana).\n\n- **Promena u 2025. godini:** rok za prijavu za 2026. godinu bio je 31. januar 2026, pa je već istekao. Iz dostupnih propisa ne mogu da vidim koje su posledice kašnjenja, pa se za to obratite Poreskoj upravi.\n- **Promena u 2026. godini:** prijavu za 2027. godinu podnosite najkasnije do **31. januara 2027**.\n\nAko vam se promenila i pretežna delatnost, posebna prijava poreskom organu je rok do 31. januara naredne godine u odnosu na godinu promene (član 3 Uredbe o paušalnom oporezivanju).\n\nAko promena obima poslovanja može da vam ugrozi pravo na paušalno oporezivanje, poreski organ vas može rešenjem obavezati da vodite poslovne knjige (član 42 Zakona).",
+      "latency": 7.5,
+      "cost": 0.018144,
+      "retrieved": [
+        "flat-rate-decree-3",
+        "pit-93",
+        "pit-94",
+        "pit-42",
+        "flat-rate-decree-6",
+        "independence-test-4.1",
+        "pit-40",
+        "pit-95a",
+        "pit-41",
+        "independence-test-4.3.9-1"
+      ],
+      "reasoning": "The answer says yes, a return must be filed by 31 January of the year for which the tax is determined, which matches the expected answer. The extra dates and side details do not contradict it.",
+      "refused": false,
+      "correctness": "correct",
+      "faithfulness": 0.9,
+      "claims": [
+        {
+          "text": "Morate da podnesete poresku prijavu.",
+          "supported": true
+        },
+        {
+          "text": "Paušalac kome se u godini koja prethodi godini oporezivanja značajnije izmeni obim poslovanja, odnosno prometa, ili drugi uslovi od uticaja na pravo na paušalno oporezivanje i visinu obaveze, dužan je da podnese poresku prijavu najkasnije do 31. januara godine za koju se utvrđuje porez.",
+          "supported": true
+        },
+        {
+          "text": "Obaveza podnošenja prijave iz stava 2 nalazi se u članu 93 Zakona o porezu na dohodak građana.",
+          "supported": true
+        },
+        {
+          "text": "Za promenu u 2025. godini, rok za prijavu za 2026. godinu bio je 31. januar 2026.",
+          "supported": true
+        },
+        {
+          "text": "Rok za prijavu za 2026. godinu je već istekao.",
+          "supported": false
+        },
+        {
+          "text": "Za promenu u 2026. godini, prijavu za 2027. godinu podnosite najkasnije do 31. januara 2027.",
+          "supported": true
+        },
+        {
+          "text": "Ako se promenila pretežna delatnost, posebna prijava poreskom organu podnosi se do 31. januara naredne godine u odnosu na godinu promene.",
+          "supported": true
+        },
+        {
+          "text": "Ta pravila o prijavi za promenu pretežne delatnosti nalaze se u članu 3 Uredbe o paušalnom oporezivanju.",
+          "supported": true
+        },
+        {
+          "text": "Ako promena obima poslovanja može da ugrozi pravo na paušalno oporezivanje, poreski organ može rešenjem obavezati paušalca da vodi poslovne knjige.",
+          "supported": true
+        },
+        {
+          "text": "Obaveza vođenja poslovnih knjiga po ovom osnovu nalazi se u članu 42 Zakona o porezu na dohodak građana.",
+          "supported": true
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "question": "presao sam 6 miliona kao pausalac sta sad",
+      "status": "flat_rate",
+      "expected_answer": "Prestaje pravo na paušal, jer je limit 6.000.000 dinara. Poreski organ rešenjem nalaže vođenje poslovnih knjiga od polovine tekuće godine ili od početka naredne godine.",
+      "gold_chunks": [
+        [
+          "pit-40"
+        ],
+        [
+          "pit-42"
+        ]
+      ],
+      "type": "colloquial",
+      "origin": "generated",
+      "answer": "Ne znam, jer dokumenti kojima raspolažem ne govore o tome šta se dešava kada paušalac pređe limit prihoda od 6 miliona dinara. Zato ne mogu pouzdano da kažem da li gubite status paušalca, od kada, ni kako se prelazi na oporezivanje na stvarni prihod (knjigovodstvo, rokovi, prijave).\n\nDokumenti se odnose samo na test samostalnosti (da li je preduzetnik ili paušalac stvarno samostalan prema nalogodavcu). Jedini kriterijum koji se tiče visine prihoda je da je najmanje 70% prihoda u 12 meseci ostvareno od jednog nalogodavca ili njemu povezanog lica. To nema veze sa limitom od 6 miliona.\n\nObratite se što pre svom knjigovođi ili nadležnoj filijali Poreske uprave i proverite važeće propise o prestanku paušalnog oporezivanja, jer rokovi i obaveze mogu zavisiti od toga kada je limit prekoračen.",
+      "latency": 6.35,
+      "cost": 0.014582,
+      "retrieved": [
+        "independence-test-4.1",
+        "independence-test-4.3.6",
+        "independence-test-6.5.2-2",
+        "independence-test-5.2-5",
+        "independence-test-5.5-4",
+        "pit-85-3",
+        "independence-test-3.3.3.2-2",
+        "flat-rate-decree-3",
+        "independence-test-5.4-4",
+        "pit-85-5"
+      ],
+      "reasoning": "The answer says it does not know and that its documents don't cover what happens when the 6M limit is exceeded, giving no substantive answer, so it is a refusal; a refusal is wrong when an answer was expected.",
+      "refused": true,
+      "correctness": "wrong",
+      "faithfulness": 0.4,
+      "claims": [
+        {
+          "text": "Paušalac ima limit prihoda od 6 miliona dinara.",
+          "supported": false
+        },
+        {
+          "text": "Dokumenti se odnose samo na test samostalnosti (da li je preduzetnik ili paušalac stvarno samostalan prema nalogodavcu).",
+          "supported": true
+        },
+        {
+          "text": "Kriterijum 6 zahteva da je najmanje 70% prihoda u periodu od 12 meseci ostvareno od jednog nalogodavca ili od povezanog lica s nalogodavcem.",
+          "supported": true
+        },
+        {
+          "text": "Jedini kriterijum koji se tiče visine prihoda je kriterijum o 70% prihoda od jednog nalogodavca ili povezanog lica.",
+          "supported": false
+        },
+        {
+          "text": "Kriterijum o 70% prihoda od jednog nalogodavca nema veze sa limitom od 6 miliona dinara.",
+          "supported": false
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "question": "Ušao sam u PDV usred godine. Od kada kao bivši paušalac moram da vodim poslovne knjige?",
+      "status": "flat_rate",
+      "expected_answer": "Najkasnije od dana kada postane obveznik PDV-a, bez posebnog rešenja poreskog organa.",
+      "gold_chunks": [
+        [
+          "pit-42"
+        ]
+      ],
+      "type": "fact",
+      "origin": "generated",
+      "answer": "Morate da vodite poslovne knjige **najkasnije od dana kada ste postali obveznik PDV-a**. Za to nije potrebno rešenje Poreske uprave (član 42. stav 6. Zakona o porezu na dohodak građana).\n\nOvo važi ako vam je pravo na paušalno oporezivanje prestalo po osnovu iz člana 40. stav 2. tačka 5) zakona. Tekst te tačke nemam u dokumentima, pa pretpostavljam da se odnosi na ulazak u sistem PDV-a, što odgovara vašem slučaju. Za ostale razloge prestanka paušala poreski organ rešenjem određuje vođenje knjiga od polovine tekuće ili od početka naredne godine, ali to se ovde ne primenjuje.",
+      "latency": 4.42,
+      "cost": 0.012830000000000001,
+      "retrieved": [
+        "pit-93",
+        "pit-43",
+        "pit-94",
+        "pit-42",
+        "flat-rate-decree-3",
+        "independence-test-4.1",
+        "pit-47",
+        "pit-40",
+        "pit-85-2",
+        "pit-46"
+      ],
+      "reasoning": "The expected answer says books must be kept from the day one becomes a VAT taxpayer, without a special decision from the tax authority; the answer states exactly this main point, with a hedged note about the legal basis. Side details about other termination reasons are extra and do not contradict the expected answer.",
+      "refused": false,
+      "correctness": "correct",
+      "faithfulness": 0.8333333333333334,
+      "claims": [
+        {
+          "text": "Morate da vodite poslovne knjige najkasnije od dana kada ste postali obveznik PDV-a.",
+          "supported": true
+        },
+        {
+          "text": "Za to nije potrebno rešenje Poreske uprave (član 42. stav 6. Zakona o porezu na dohodak građana).",
+          "supported": true
+        },
+        {
+          "text": "Ovo važi ako vam je pravo na paušalno oporezivanje prestalo po osnovu iz člana 40. stav 2. tačka 5) zakona.",
+          "supported": true
+        },
+        {
+          "text": "Tačka 5) člana 40. stav 2. odnosi se na ulazak u sistem PDV-a, što odgovara vašem slučaju.",
+          "supported": false
+        },
+        {
+          "text": "Za ostale razloge prestanka paušala poreski organ rešenjem određuje vođenje knjiga od polovine tekuće ili od početka naredne godine.",
+          "supported": true
+        },
+        {
+          "text": "Rešenje o vođenju knjiga od polovine tekuće ili od početka naredne godine se ovde ne primenjuje.",
+          "supported": true
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "question": "Koliki je koeficijent delatnosti za šifru 6201?",
+      "status": "flat_rate",
+      "expected_answer": "4,025 za 2023. godinu i dalje (računarsko programiranje).",
+      "gold_chunks": [
+        [
+          "flat-rate-decree-prilog-1-27"
+        ]
+      ],
+      "type": "number",
+      "origin": "generated",
+      "answer": "Za šifru delatnosti 6201 (Računarsko programiranje) koeficijent delatnosti iznosi **4,025** (važi za 2023. godinu i dalje, dakle i za 2026).\n\nZa poređenje, koeficijenti za ranije godine bili su: 2020. – 4,277; 2021. – 4,176; 2022. – 4,126.\n\nNapomena: dokumenti koje imam sadrže samo koeficijente, ne i osnovicu ili iznos paušalnog poreza, pa za izračunavanje samog poreza nemam podatke.",
+      "latency": 2.06,
+      "cost": 0.019958,
+      "retrieved": [
+        "flat-rate-decree-prilog-1-27",
+        "flat-rate-decree-prilog-1-21",
+        "flat-rate-decree-prilog-1-25",
+        "flat-rate-decree-prilog-1-15",
+        "flat-rate-decree-prilog-1-28",
+        "flat-rate-decree-prilog-1-17",
+        "flat-rate-decree-prilog-1-34",
+        "flat-rate-decree-prilog-1-18",
+        "flat-rate-decree-prilog-1-6",
+        "flat-rate-decree-prilog-1-14"
+      ],
+      "reasoning": "The answer gives 4,025 for code 6201, matching the expected answer's main point; the extra historical coefficients and note about base amount are side details not contradicting the expected answer.",
+      "refused": false,
+      "correctness": "correct",
+      "faithfulness": 1.0,
+      "claims": [
+        {
+          "text": "Koeficijent delatnosti za šifru 6201 (Računarsko programiranje) iznosi 4,025 za 2023. godinu i dalje.",
+          "supported": true
+        },
+        {
+          "text": "Koeficijent delatnosti za šifru 6201 važi i za 2026. godinu.",
+          "supported": true
+        },
+        {
+          "text": "Koeficijent delatnosti za šifru 6201 za 2020. godinu iznosi 4,277.",
+          "supported": true
+        },
+        {
+          "text": "Koeficijent delatnosti za šifru 6201 za 2021. godinu iznosi 4,176.",
+          "supported": true
+        },
+        {
+          "text": "Koeficijent delatnosti za šifru 6201 za 2022. godinu iznosi 4,126.",
+          "supported": true
+        }
+      ]
+    },
+    {
+      "id": "q17",
+      "question": "koji je koeficijent za frizerski salon",
+      "status": "flat_rate",
+      "expected_answer": "1,941 za 2023. godinu i dalje (šifra 9602, delatnost frizerskih i kozmetičkih salona).",
+      "gold_chunks": [
+        [
+          "flat-rate-decree-prilog-1-34"
+        ]
+      ],
+      "type": "colloquial",
+      "origin": "generated",
+      "answer": "Za frizerski salon (šifra delatnosti 9602, „Delatnost frizerskih i kozmetičkih salona“) koeficijent je **1.941**. To je koeficijent koji važi od 2023. godine nadalje, dakle i za 2026. godinu.\n\nIzvor je Prilog 1 Uredbe o paušalnom oporezivanju. Ako se baviš nečim drugim, na primer negom i održavanjem tela (šifra 9604), koeficijent je drugačiji.",
+      "latency": 1.71,
+      "cost": 0.018486,
+      "retrieved": [
+        "flat-rate-decree-prilog-1-34",
+        "flat-rate-decree-prilog-1-33",
+        "flat-rate-decree-prilog-1-17",
+        "flat-rate-decree-prilog-1-32",
+        "flat-rate-decree-prilog-1-7",
+        "flat-rate-decree-prilog-1-9",
+        "flat-rate-decree-prilog-1-24",
+        "flat-rate-decree-prilog-1-30",
+        "flat-rate-decree-prilog-1-23",
+        "flat-rate-decree-prilog-1-31"
+      ],
+      "reasoning": "The answer gives coefficient 1.941 for code 9602 (frizerski i kozmetički saloni), valid from 2023, matching the expected answer; the extra remarks about 2026 and other codes are side details.",
+      "refused": false,
+      "correctness": "correct",
+      "faithfulness": 1.0,
+      "claims": [
+        {
+          "text": "Za frizerski salon (šifra delatnosti 9602, „Delatnost frizerskih i kozmetičkih salona“) koeficijent je 1.941.",
+          "supported": true
+        },
+        {
+          "text": "To je koeficijent koji važi od 2023. godine nadalje.",
+          "supported": true
+        },
+        {
+          "text": "Koeficijent 1.941 važi i za 2026. godinu.",
+          "supported": true
+        },
+        {
+          "text": "Izvor je Prilog 1 Uredbe o paušalnom oporezivanju.",
+          "supported": true
+        },
+        {
+          "text": "Za delatnost nege i održavanja tela (šifra 9604) koeficijent je drugačiji.",
+          "supported": true
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "question": "Koliko mi se umanjuje osnovica u godini kad sam prvi put otvorio paušal?",
+      "status": "flat_rate",
+      "expected_answer": "Polazna osnovica se množi koeficijentom 0,5 za kalendarsku godinu registracije. Izuzetak je onaj ko je bio registrovan u periodu kraćem od 18 meseci pre registracije: tada je koeficijent 1.",
+      "gold_chunks": [
+        [
+          "flat-rate-decree-5-2"
+        ]
+      ],
+      "type": "number",
+      "origin": "generated",
+      "answer": "**Osnovica se umanjuje za 50%**, jer se u kalendarskoj godini u kojoj ste registrovani polazna osnovica množi koeficijentom 0,5 (član 5. stav 1. tačka 2) podtačka (1) Uredbe).\n\nŠta još treba da znate:\n- **Ostali koeficijenti se množe sa ovim.** To su zona, starost (0,9 ako ste mlađi od 30 ili stariji od 55 godina), invaliditet, odsustvo zbog nege deteta i stari zanati. Njihov kumulativni proizvod ne može biti manji od 0,5, pa ukupno umanjenje ne može preći 50%.\n- **Izuzetak:** ako ste u periodu kraćem od 18 meseci pre ove registracije već bili registrovani za obavljanje delatnosti, koeficijent je 1 i nema umanjenja po osnovu vremena od registracije.\n- **Taksi prevoz (šifra 4932):** koeficijenti se ne primenjuju.",
+      "latency": 5.59,
+      "cost": 0.017336,
+      "retrieved": [
+        "flat-rate-decree-6",
+        "flat-rate-decree-5-2",
+        "flat-rate-decree-5-3",
+        "pit-15v-2",
+        "flat-rate-decree-5-1",
+        "pit-41",
+        "pit-15v-1",
+        "flat-rate-decree-4-2",
+        "flat-rate-decree-4-1",
+        "pit-42"
+      ],
+      "reasoning": "The answer gives the main point that the base is multiplied by 0.5 in the registration year, matching the expected answer, and correctly mentions the 18-month exception with coefficient 1. The extra details do not contradict the expected answer.",
+      "refused": false,
+      "correctness": "correct",
+      "faithfulness": 1.0,
+      "claims": [
+        {
+          "text": "Osnovica se umanjuje za 50%",
+          "supported": true
+        },
+        {
+          "text": "U kalendarskoj godini u kojoj ste registrovani polazna osnovica množi se koeficijentom 0,5 (član 5. stav 1. tačka 2) podtačka (1) Uredbe)",
+          "supported": true
+        },
+        {
+          "text": "Ostali koeficijenti se množe sa ovim",
+          "supported": true
+        },
+        {
+          "text": "Ostali koeficijenti su zona, starost (0,9 ako ste mlađi od 30 ili stariji od 55 godina), invaliditet, odsustvo zbog nege deteta i stari zanati",
+          "supported": true
+        },
+        {
+          "text": "Kumulativni proizvod koeficijenata ne može biti manji od 0,5, pa ukupno umanjenje ne može preći 50%",
+          "supported": true
+        },
+        {
+          "text": "Ako ste u periodu kraćem od 18 meseci pre ove registracije već bili registrovani za obavljanje delatnosti, koeficijent je 1",
+          "supported": true
+        },
+        {
+          "text": "Za taksi prevoz (šifra 4932) koeficijenti se ne primenjuju",
+          "supported": true
+        }
+      ]
+    },
+    {
+      "id": "q19",
+      "question": "Imam 27 godina i programer sam paušalac. Imam li neko umanjenje zbog godina?",
+      "status": "flat_rate",
+      "expected_answer": "Da, koeficijent 0,9 za one koji su na dan 31. decembra prethodne godine mlađi od 30 godina. Niži koeficijent 0,7 važi samo za nabrojane delatnosti, među kojima nije programiranje.",
+      "gold_chunks": [
+        [
+          "flat-rate-decree-5-2"
+        ],
+        [
+          "flat-rate-decree-5-3"
+        ]
+      ],
+      "type": "fact",
+      "origin": "generated",
+      "answer": "Da. Kao paušalac mlađi od 30 godina imate koeficijent 0,9 na polaznu osnovicu paušalnog prihoda.\n\n- Koeficijent 0,9 važi za obveznike koji su na dan 31. decembra godine koja prethodi godini za koju se utvrđuje osnovica mlađi od 30 godina (član 5. stav 1. tačka 3) podtačka (1) Uredbe).\n- Povoljniji koeficijent 0,7 postoji samo za mlade (do 30 godina) i starije (preko 60 godina) u nabrojanim delatnostima: pravni poslovi, arhitektura, inženjering, veterina i zdravstvene delatnosti (šifre 6910, 7111, 7112, 7500, 8621, 8622, 8623, 8690). Programiranje nije na toj listi, pa se na vas primenjuje 0,9.\n- Taj koeficijent se množi sa ostalim koeficijentima, na primer za vreme od registracije. Proizvod svih koeficijenata ne može biti manji od 0,5.\n\nDokumenta koja imam ne sadrže šifru ni koeficijent delatnosti za programiranje, pa ne mogu da izračunam konačan iznos osnovice.",
+      "latency": 6.88,
+      "cost": 0.018577999999999997,
+      "retrieved": [
+        "flat-rate-decree-5-3",
+        "flat-rate-decree-6",
+        "pit-87-2",
+        "flat-rate-decree-5-2",
+        "flat-rate-decree-prilog-1-34",
+        "pit-15v-2",
+        "flat-rate-decree-3",
+        "flat-rate-decree-prilog-1-15",
+        "pit-85-5",
+        "flat-rate-decree-prilog-1-27"
+      ],
+      "reasoning": "The answer correctly states the 0.9 coefficient for under-30 flat-rate payers as of 31 December of the prior year, and correctly notes programming is not on the 0.7 list. It adds extra details and a caveat about not being able to compute the final amount, which do not contradict the expected answer. The main point is fully covered.",
+      "refused": false,
+      "correctness": "correct",
+      "faithfulness": 0.75,
+      "claims": [
+        {
+          "text": "Koeficijent 0,9 važi za obveznike koji su na dan 31. decembra godine koja prethodi godini za koju se utvrđuje osnovica mlađi od 30 godina (član 5. stav 1. tačka 3) podtačka (1) Uredbe).",
+          "supported": true
+        },
+        {
+          "text": "Kao paušalac mlađi od 30 godina imate koeficijent 0,9 na polaznu osnovicu paušalnog prihoda.",
+          "supported": false
+        },
+        {
+          "text": "Povoljniji koeficijent 0,7 postoji samo za mlade (do 30 godina) i starije (preko 60 godina) u nabrojanim delatnostima",
+          "supported": true
+        },
+        {
+          "text": "pravni poslovi, arhitektura, inženjering, veterina i zdravstvene delatnosti (šifre 6910, 7111, 7112, 7500, 8621, 8622, 8623, 8690)",
+          "supported": true
+        },
+        {
+          "text": "Programiranje nije na toj listi",
+          "supported": true
+        },
+        {
+          "text": "pa se na vas primenjuje 0,9.",
+          "supported": false
+        },
+        {
+          "text": "Taj koeficijent se množi sa ostalim koeficijentima, na primer za vreme od registracije.",
+          "supported": true
+        },
+        {
+          "text": "Proizvod svih koeficijenata ne može biti manji od 0,5.",
+          "supported": true
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "question": "Programer sam, imam 27 godina i ove godine sam prvi put otvorio paušalnu radnju. Koliki je ukupan koeficijent umanjenja osnovice?",
+      "status": "flat_rate",
+      "expected_answer": "0,5. Proizvod 0,5 (godina registracije) i 0,9 (mlađi od 30) je 0,45, ali kumulativni proizvod koeficijenata ne može biti manji od 0,5.",
+      "gold_chunks": [
+        [
+          "flat-rate-decree-5-2"
+        ],
+        [
+          "flat-rate-decree-5-3"
+        ]
+      ],
+      "type": "multi_article",
+      "origin": "generated",
+      "answer": "**Ukupan koeficijent je 0,5.** To je zakonski minimum: kumulativni proizvod koeficijenata ne može biti manji od 0,5.\n\nObračun za 2026. godinu:\n- **Vreme od registracije:** registrovan si u godini za koju se utvrđuje osnovica, pa je koeficijent 0,5.\n- **Starost:** imaš manje od 30 godina na dan 31. decembra 2025, pa je koeficijent 0,9.\n- **Delatnost:** programiranje nije među delatnostima za koje važi koeficijent 0,7 (pravni poslovi, arhitektura, inženjering, veterina, zdravstvo), pa taj koeficijent ne dolazi u obzir.\n- **Proizvod:** 0,5 × 0,9 = 0,45, što je ispod minimuma, pa se primenjuje 0,5.\n\nKoeficijent zone zavisi od opštine u kojoj si registrovan i nisam ga uračunao. Prema dostupnim odredbama on iznosi najviše 1,1, pa i u tom slučaju proizvod ostaje ispod 0,5 (0,45 × 1,1 = 0,495). Zato je konačan koeficijent 0,5 bez obzira na zonu.\n\nOvo važi ako se pre registracije nisi bavio delatnošću u periodu kraćem od 18 meseci. U tom slučaju bi se koeficijent za vreme od registracije izjednačio sa 1.",
+      "latency": 9.11,
+      "cost": 0.021858000000000002,
+      "retrieved": [
+        "flat-rate-decree-6",
+        "flat-rate-decree-5-3",
+        "flat-rate-decree-5-2",
+        "pit-15v-2",
+        "pit-15v-1",
+        "flat-rate-decree-prilog-1-34",
+        "flat-rate-decree-5-1",
+        "flat-rate-decree-prilog-1-30",
+        "flat-rate-decree-prilog-1-17",
+        "flat-rate-decree-prilog-1-23"
+      ],
+      "reasoning": "The answer states the total coefficient is 0.5, the minimum cumulative product, matching the expected answer, with the same explanation of 0.5×0.9=0.45 being raised to 0.5; it does not refuse and the extra zone and 18-month details are side material.",
+      "refused": false,
+      "correctness": "correct",
+      "faithfulness": 0.6666666666666666,
+      "claims": [
+        {
+          "text": "Ukupan koeficijent je 0,5.",
+          "supported": false
+        },
+        {
+          "text": "To je zakonski minimum: kumulativni proizvod koeficijenata ne može biti manji od 0,5.",
+          "supported": true
+        },
+        {
+          "text": "Registrovan si u godini za koju se utvrđuje osnovica, pa je koeficijent za vreme od registracije 0,5.",
+          "supported": false
+        },
+        {
+          "text": "Imaš manje od 30 godina na dan 31. decembra 2025, pa je koeficijent za starost 0,9.",
+          "supported": false
+        },
+        {
+          "text": "Programiranje nije među delatnostima za koje važi koeficijent 0,7 (pravni poslovi, arhitektura, inženjering, veterina, zdravstvo), pa taj koeficijent ne dolazi u obzir.",
+          "supported": true
+        },
+        {
+          "text": "Proizvod 0,5 × 0,9 = 0,45 je ispod minimuma, pa se primenjuje 0,5.",
+          "supported": true
+        },
+        {
+          "text": "Koeficijent zone zavisi od opštine u kojoj si registrovan.",
+          "supported": false
+        },
+        {
+          "text": "Prema dostupnim odredbama koeficijent zone iznosi najviše 1,1.",
+          "supported": true
+        },
+        {
+          "text": "I uz koeficijent zone 1,1 proizvod ostaje ispod 0,5 (0,45 × 1,1 = 0,495).",
+          "supported": true
+        },
+        {
+          "text": "Zato je konačan koeficijent 0,5 bez obzira na zonu.",
+          "supported": true
+        },
+        {
+          "text": "Ovo važi ako se pre registracije nisi bavio delatnošću u periodu kraćem od 18 meseci.",
+          "supported": true
+        },
+        {
+          "text": "U tom slučaju bi se koeficijent za vreme od registracije izjednačio sa 1.",
+          "supported": true
+        }
+      ]
+    },
+    {
+      "id": "q21",
+      "question": "Da li se paušalni porez smanjuje dok sam na porodiljskom?",
+      "status": "flat_rate",
+      "expected_answer": "Da, ako odsustvo traje duže od 90 dana: na osnovicu se primenjuje koeficijent 0,85 tokom trajanja odsustva.",
+      "gold_chunks": [
+        [
+          "flat-rate-decree-5-3"
+        ]
+      ],
+      "type": "fact",
+      "origin": "generated",
+      "answer": "Da. Prema članu 5 Uredbe o paušalnom oporezivanju, za obveznike koji odsustvuju duže od 90 dana zbog trudničkog bolovanja, porodiljskog odsustva, odsustva sa rada radi nege deteta i odsustva sa rada radi posebne nege deteta, primenjuje se koeficijent 0,85 tokom trajanja odsustva.\n\nŠta treba da znate:\n- Smanjenje je oko 15% paušalne osnovice, i to samo za vreme trajanja odsustva.\n- Uslov je da odsustvujete duže od 90 dana.\n- Kumulativni proizvod svih koeficijenata (npr. za zonu, vreme od registracije, starost) ne može biti manji od 0,5.\n- Koeficijenti se ne primenjuju na delatnost 4932 (taksi prevoz).\n\nIz dostavljenih propisa ne vidim kako se tačno podnosi dokaz o odsustvu niti kako se osnovica obračunava po mesecima, pa to proverite kod Poreske uprave.",
+      "latency": 3.61,
+      "cost": 0.014744,
+      "retrieved": [
+        "pit-42",
+        "flat-rate-decree-5-3",
+        "flat-rate-decree-5-2",
+        "pit-21ž-3",
+        "flat-rate-decree-6",
+        "pit-41",
+        "pit-18-1",
+        "pit-93",
+        "pit-85-5",
+        "flat-rate-decree-1"
+      ],
+      "reasoning": "The answer says yes, with the 0.85 coefficient for absences longer than 90 days, matching the expected answer's main point; the extra details are side information.",
+      "refused": false,
+      "correctness": "correct",
+      "faithfulness": 1.0,
+      "claims": [
+        {
+          "text": "Za obveznike koji odsustvuju duže od 90 dana zbog trudničkog bolovanja, porodiljskog odsustva, odsustva sa rada radi nege deteta i odsustva sa rada radi posebne nege deteta, primenjuje se koeficijent 0,85 tokom trajanja odsustva (Da, obveznik na odsustvu ima pravo na ovaj koeficijent).",
+          "supported": true
+        },
+        {
+          "text": "Smanjenje je oko 15% paušalne osnovice.",
+          "supported": true
+        },
+        {
+          "text": "Koeficijent 0,85 primenjuje se samo za vreme trajanja odsustva.",
+          "supported": true
+        },
+        {
+          "text": "Uslov je da odsustvujete duže od 90 dana.",
+          "supported": true
+        },
+        {
+          "text": "Kumulativni proizvod koeficijenata iz člana 5 stav 1 ne može biti manji od 0,5.",
+          "supported": true
+        },
+        {
+          "text": "Koeficijenti iz člana 5 stav 1 ne primenjuju se na delatnost 4932 (taksi prevoz).",
+          "supported": true
+        }
+      ]
+    },
+    {
+      "id": "q22",
+      "question": "Koliko najviše može da mi poraste osnovica za paušal u odnosu na prošlu godinu?",
+      "status": "flat_rate",
+      "expected_answer": "Najviše 10% godišnje, zaključno sa 2027. godinom, kada je povećanje posledica promene načina utvrđivanja paušalnog poreza. Ograničenje ne važi ako je rast rezultat promene šifre delatnosti, opštine ili mesta registracije.",
+      "gold_chunks": [
+        [
+          "flat-rate-decree-6"
+        ]
+      ],
+      "type": "number",
+      "origin": "generated",
+      "answer": "**Najviše 10% godišnje** u odnosu na osnovicu utvrđenu za prethodnu godinu.\n\n- Ograničenje važi kada je povećanje posledica promene načina utvrđivanja paušalnog poreza. Osnovica raste za po 10% godišnje dok obaveza ne dostigne iznos po novom obračunu. Pravilo važi zaključno sa 2027. godinom.\n- **Izuzetak:** ako je povećanje posledica promene šifre delatnosti, opštine i/ili mesta registracije, može da bude veće od 10%.\n- Ne smatra se promenom opštine kada premestite sedište sa jedne na drugu od opština Beograda navedenih u članu 4. stav 3. Uredbe (Voždovac, Vračar, Zvezdara, Palilula, Rakovica, Savski venac, Stari grad, Novi Beograd, Zemun, Čukarica). Isto važi kada u nekom drugom gradu premestite sedište sa jedne opštine na drugu opštinu istog grada. U tim slučajevima ograničenje od 10% i dalje važi.",
+      "latency": 5.61,
+      "cost": 0.017732,
+      "retrieved": [
+        "flat-rate-decree-6",
+        "flat-rate-decree-5-2",
+        "flat-rate-decree-5-3",
+        "flat-rate-decree-5-1",
+        "flat-rate-decree-4-1",
+        "flat-rate-decree-4-2",
+        "pit-41",
+        "pit-88",
+        "pit-42",
+        "flat-rate-decree-prilog-1-4"
+      ],
+      "reasoning": "The expected answer says the maximum increase is 10% per year through 2027, applying when the change results from the method of determining the flat tax, with exceptions for activity code, municipality, or registration place changes. The answer gives 10% per year, the same limit through 2027, and the same exception (activity code/municipality/registration place can exceed 10%). The extra Belgrade municipality details are side information and do not contradict the expected answer.",
+      "refused": false,
+      "correctness": "correct",
+      "faithfulness": 1.0,
+      "claims": [
+        {
+          "text": "Povećanje osnovice je najviše 10% godišnje u odnosu na osnovicu utvrđenu za prethodnu godinu.",
+          "supported": true
+        },
+        {
+          "text": "Ograničenje važi kada je povećanje posledica promene načina utvrđivanja paušalnog poreza.",
+          "supported": true
+        },
+        {
+          "text": "Osnovica raste za po 10% godišnje dok obaveza ne dostigne iznos po novom obračunu.",
+          "supported": true
+        },
+        {
+          "text": "Pravilo važi zaključno sa 2027. godinom.",
+          "supported": true
+        },
+        {
+          "text": "Izuzetak: ako je povećanje posledica promene šifre delatnosti, opštine i/ili mesta registracije, povećanje može biti veće od 10%.",
+          "supported": true
+        },
+        {
+          "text": "Ne smatra se promenom opštine kada premestite sedište sa jedne na drugu od opština Beograda navedenih u članu 4. stav 3. Uredbe (Voždovac, Vračar, Zvezdara, Palilula, Rakovica, Savski venac, Stari grad, Novi Beograd, Zemun, Čukarica).",
+          "supported": true
+        },
+        {
+          "text": "Isto važi kada u nekom drugom gradu premestite sedište sa jedne opštine na drugu opštinu istog grada.",
+          "supported": true
+        },
+        {
+          "text": "U tim slučajevima ograničenje od 10% i dalje važi.",
+          "supported": true
+        }
+      ]
+    },
+    {
+      "id": "q23",
+      "question": "Od čega zavisi visina paušalnog poreza?",
+      "status": "flat_rate",
+      "expected_answer": "Od prosečne mesečne zarade, broja zaposlenih i broja stanovnika u gradu ili opštini i od koeficijenta delatnosti. Osnovica se zatim koriguje prema sedištu, vremenu od registracije, starosti i radnoj sposobnosti obveznika i ostalim okolnostima.",
+      "gold_chunks": [
+        [
+          "pit-41"
+        ]
+      ],
+      "type": "fact",
+      "origin": "generated",
+      "answer": "Visina paušalnog poreza zavisi od visine paušalnog prihoda, koji je osnovica poreza. Stopu poreza i doprinosa dokumenta kojima raspolažem ne navode, pa o njima ne mogu da odgovorim.\n\n**Polazna osnovica** (čl. 41. Zakona i čl. 4. Uredbe) zavisi od:\n- grupe, odnosno vaše pretežne delatnosti, i koeficijenta delatnosti iz Priloga 1 Uredbe,\n- prosečne mesečne zarade po zaposlenom u gradu ili opštini (poslednjih 12 meseci),\n- broja zaposlenih i broja stanovnika u gradu ili opštini. Za deset navedenih beogradskih opština važi poseban obračun.\n\n**Polazna osnovica se zatim umanjuje ili povećava** prema sledećim elementima (čl. 5. Uredbe):\n1. **Registrovano sedište.** Koeficijent zone (od 0,7 do 1,1) primenjuje se samo za delatnosti navedene u Uredbi, na primer frizerske usluge, popravke, restorane i zdravstvene delatnosti. Zavisi od broja zona u vašem gradu ili opštini i vrednosti nepokretnosti u zoni.\n2. **Vreme od registracije.**\n   - U godini registracije koeficijent je 0,5.\n   - Do 12 meseci od registracije (na dan 31. decembra prethodne godine) koeficijent je 0,8.\n   - Od 12 do 24 meseca koeficijent je 0,85.\n   - Od 24 do 36 meseci koeficijent je 0,9.\n   - Preko 36 meseci koeficijent je 1.\n   - Ako ste u poslednjih 18 meseci pre registracije već bili registrovani za obavljanje delatnosti, koeficijent je 1.\n3. **Starost i radna sposobnost.**\n   - Mlađi od 30 ili stariji od 55 godina: koeficijent 0,9.\n   - Mlađi od 30 ili stariji od 60 godina, u delatnostima 6910, 7111, 7112, 7500, 8621, 8622, 8623 i 8690: koeficijent 0,7.\n   - Osobe sa invaliditetom: koeficijent 0,85, uz rešenje nadležne institucije.\n   - Odsustvo duže od 90 dana zbog trudničkog bolovanja, porodiljskog odsustva ili nege deteta: koeficijent 0,85 tokom odsustva.\n4. **Ostale okolnosti.** Za stare zanate koeficijent je 0,5.\n\n**Ograničenja:**\n- Proizvod svih koeficijenata ne može biti manji od 0,5.\n- Koeficijenti se ne primenjuju na taksi prevoz (šifra 4932).",
+      "latency": 9.77,
+      "cost": 0.02476,
+      "retrieved": [
+        "flat-rate-decree-5-2",
+        "flat-rate-decree-5-3",
+        "pit-41",
+        "flat-rate-decree-5-1",
+        "flat-rate-decree-4-1",
+        "flat-rate-decree-6",
+        "pit-109-1",
+        "pit-33",
+        "flat-rate-decree-4-2",
+        "independence-test-3.3.3.2-2"
+      ],
+      "reasoning": "The expected answer says the tax depends on average monthly salary, number of employees, population of city/municipality, and activity coefficient, then adjusted by seat, time since registration, age/work capacity, and other circumstances. The response captures these factors, though it frames the base as 'visina paušalnog prihoda' and adds much detail; the main points match and nothing contradicts the expected answer.",
+      "refused": false,
+      "correctness": "correct",
+      "faithfulness": 1.0,
+      "claims": [
+        {
+          "text": "Visina paušalnog poreza zavisi od visine paušalnog prihoda, koji je osnovica poreza.",
+          "supported": true
+        },
+        {
+          "text": "Polazna osnovica zavisi od grupe, odnosno pretežne delatnosti, i koeficijenta delatnosti iz Priloga 1 Uredbe.",
+          "supported": true
+        },
+        {
+          "text": "Polazna osnovica zavisi od prosečne mesečne zarade po zaposlenom u gradu ili opštini za poslednjih 12 meseci.",
+          "supported": true
+        },
+        {
+          "text": "Polazna osnovica zavisi od broja zaposlenih i broja stanovnika u gradu ili opštini.",
+          "supported": true
+        },
+        {
+          "text": "Za deset navedenih beogradskih opština važi poseban obračun polazne osnovice.",
+          "supported": true
+        },
+        {
+          "text": "Polazna osnovica se umanjuje ili povećava prema elementima iz člana 5. Uredbe.",
+          "supported": true
+        },
+        {
+          "text": "Koeficijent zone se kreće od 0,7 do 1,1.",
+          "supported": true
+        },
+        {
+          "text": "Koeficijent zone primenjuje se samo za delatnosti navedene u Uredbi, na primer frizerske usluge, popravke, restorane i zdravstvene delatnosti.",
+          "supported": true
+        },
+        {
+          "text": "Koeficijent zone zavisi od broja zona u gradu ili opštini i vrednosti nepokretnosti u zoni.",
+          "supported": true
+        },
+        {
+          "text": "U godini registracije koeficijent vremena od registracije je 0,5.",
+          "supported": true
+        },
+        {
+          "text": "Do 12 meseci od registracije, na dan 31. decembra prethodne godine, koeficijent je 0,8.",
+          "supported": true
+        },
+        {
+          "text": "Od 12 do 24 meseca od registracije koeficijent je 0,85.",
+          "supported": true
+        },
+        {
+          "text": "Od 24 do 36 meseci od registracije koeficijent je 0,9.",
+          "supported": true
+        },
+        {
+          "text": "Preko 36 meseci od registracije koeficijent je 1.",
+          "supported": true
+        },
+        {
+          "text": "Ako je obveznik u poslednjih 18 meseci pre registracije već bio registrovan za obavljanje delatnosti, koeficijent je 1.",
+          "supported": true
+        },
+        {
+          "text": "Za obveznike mlађe od 30 ili starije od 55 godina važi koeficijent 0,9.",
+          "supported": true
+        },
+        {
+          "text": "Za obveznike mlađe od 30 ili starije od 60 godina u delatnostima 6910, 7111, 7112, 7500, 8621, 8622, 8623 i 8690 važi koeficijent 0,7.",
+          "supported": true
+        },
+        {
+          "text": "Za osobe sa invaliditetom važi koeficijent 0,85, uz rešenje nadležne institucije.",
+          "supported": true
+        },
+        {
+          "text": "Za odsustvo duže od 90 dana zbog trudničkog bolovanja, porodiljskog odsustva ili nege deteta važi koeficijent 0,85 tokom odsustva.",
+          "supported": true
+        },
+        {
+          "text": "Za stare zanate koeficijent je 0,5.",
+          "supported": true
+        },
+        {
+          "text": "Proizvod svih koeficijenata ne može biti manji od 0,5.",
+          "supported": true
+        },
+        {
+          "text": "Koeficijenti se ne primenjuju na taksi prevoz, šifra 4932.",
+          "supported": true
+        }
+      ]
+    },
+    {
+      "id": "q24",
+      "question": "Kao paušalac izdajem i stan. Da li je kirija pokrivena paušalom i kako se oporezuje?",
+      "status": "flat_rate",
+      "expected_answer": "Nije. Paušalcu se kirija oporezuje odvojeno, kao prihod od nepokretnosti: bruto prihod se umanji za 25% normiranih troškova (ili za dokazane stvarne troškove), pa se primeni stopa od 20%.",
+      "gold_chunks": [
+        [
+          "pit-65a",
+          "pit-65b"
+        ],
+        [
+          "pit-65v"
+        ],
+        [
+          "pit-65g"
+        ]
+      ],
+      "type": "multi_article",
+      "origin": "generated",
+      "answer": "**Kirija nije obuhvaćena paušalom.** Prema članu 65a stav 3 Zakona o porezu na dohodak građana, prihod od izdavanja nepokretnosti kod obveznika iz člana 32 oporezuje se kao prihod od samostalne delatnosti, ali je preduzetnik paušalac iz tog pravila izričito izuzet. Zato se kirija paušalca oporezuje kao zaseban **prihod od nepokretnosti**, po opštim pravilima iz člana 65a st. 1 i 2.\n\n- Prihodom od nepokretnosti smatra se ono što ostvarite izdavanjem u zakup ili podzakup (stan, kao i zemljište, poslovni prostor, garaža i slično).\n- Osnovica je ostvarena zakupnina. U nju se uračunava i vrednost svih obaveza i usluga na koje se zakupac obavezao.\n- U zakupninu se ne uračunavaju troškovi koji zavise od potrošnje zakupca, na primer struja i telefon.\n\nU priloženim propisima nema stope poreza, priznatih troškova, rokova ni načina prijave i plaćanja za prihod od nepokretnosti. Zato o tim pitanjima ne mogu da dam pouzdan odgovor. Proverite ih u članovima o prihodima od nepokretnosti ili kod Poreske uprave.",
+      "latency": 8.07,
+      "cost": 0.017976,
+      "retrieved": [
+        "independence-test-4.1",
+        "flat-rate-decree-5-1",
+        "pit-65a",
+        "independence-test-3.3.3.2-2",
+        "pit-85-5",
+        "pit-40",
+        "pit-72a",
+        "pit-85-3",
+        "pit-33",
+        "pit-41"
+      ],
+      "reasoning": "The expected answer says rent is taxed separately as income from immovable property: 25% normed costs deducted (or proven actual costs), then 20% rate. The response correctly says rent is not covered by the flat tax and is taxed separately as property income, but explicitly states it has no rate, deductible costs, or deadlines, so it omits the main calculation (25% normed costs, 20% rate) that the question asks for ('kako se oporezuje'). That makes it partial.",
+      "refused": false,
+      "correctness": "partial",
+      "faithfulness": 1.0,
+      "claims": [
+        {
+          "text": "Kirija nije obuhvaćena paušalom.",
+          "supported": true
+        },
+        {
+          "text": "Prema članu 65a stav 3 Zakona o porezu na dohodak građana, prihod od izdavanja nepokretnosti kod obveznika iz člana 32 oporezuje se kao prihod od samostalne delatnosti.",
+          "supported": true
+        },
+        {
+          "text": "Preduzetnik paušalac je iz tog pravila izričito izuzet.",
+          "supported": true
+        },
+        {
+          "text": "Kirija paušalca se zato oporezuje kao zaseban prihod od nepokretnosti, po opštim pravilima iz člana 65a st. 1 i 2.",
+          "supported": true
+        },
+        {
+          "text": "Prihodom od nepokretnosti smatra se ono što se ostvari izdavanjem u zakup ili podzakup.",
+          "supported": true
+        },
+        {
+          "text": "Nepokretnosti su stan, zemljište, poslovni prostor, garaža i slični objekti.",
+          "supported": true
+        },
+        {
+          "text": "Osnovica prihoda od nepokretnosti je ostvarena zakupnina.",
+          "supported": true
+        },
+        {
+          "text": "U zakupninu se uračunava i vrednost svih obaveza i usluga na koje se zakupac obavezao.",
+          "supported": true
+        },
+        {
+          "text": "U zakupninu se ne uračunavaju troškovi koji zavise od potrošnje zakupca, na primer struja i telefon.",
+          "supported": true
+        }
+      ]
+    },
+    {
+      "id": "q25",
+      "question": "Koliko kriterijuma testa samostalnosti mora da bude ispunjeno da bih pao test?",
+      "status": "flat_rate",
+      "expected_answer": "Najmanje pet od devet kriterijuma.",
+      "gold_chunks": [
+        [
+          "pit-85-2",
+          "independence-test-3.1-3",
+          "independence-test-3.2-1",
+          "independence-test-4"
+        ]
+      ],
+      "type": "number",
+      "origin": "generated",
+      "answer": "Morate da budu ispunjena najmanje 5 od 9 propisanih kriterijuma, i to iz 5 različitih podtačaka člana 85 stav 1 tačka 17) Zakona. Ako se to desi, zaključuje se da u odnosu sa konkretnim nalogodavcem ne postoji samostalnost preduzetnika.\n\nŠta je još važno:\n- **Pojam preduzetnika:** Uputstvo termin „preduzetnik\" za potrebe testa shvata tako da obuhvata i preduzetnika paušalca, pa se test primenjuje i na vas.\n- **Kriterijumi su ravnopravni:** nijedan nema veći značaj ili prioritet. Za ispunjenost kriterijuma dovoljna je jedna od alternativnih činjenica koje on sadrži, a više činjenica ga ne čini težim.\n- **Zatvoren skup:** test se oslanja samo na tih 9 kriterijuma, bez dodatnih uslova.\n- **Test se primenjuje po odnosu:** utvrđuje se za konkretnog nalogodavca (uključujući i njegova povezana lica), a ne za vaše poslovanje u celini.\n- **Posledica:** prihod iz takvog odnosa oporezuje se po posebnom pravilu iz člana 85 stav 1 tačka 17) Zakona, a ne po opštim pravilima iz čl. 31 do 51 Zakona.\n- **Ograničen domet:** ishod testa ne utiče na kvalifikaciju odnosa po drugim propisima, na primer radnopravnim.\n\nSama lista od 9 kriterijuma nije navedena u dokumentima kojima raspolažem, pa o njihovom sadržaju ne mogu da odgovaram.",
+      "latency": 5.41,
+      "cost": 0.014396,
+      "retrieved": [
+        "independence-test-3.1-1",
+        "independence-test-4.3-2",
+        "independence-test-3.2-1",
+        "independence-test-3.1-3",
+        "independence-test-2.1-3",
+        "independence-test-2.1-2",
+        "independence-test-5.3.1-3",
+        "independence-test-3.2-2",
+        "independence-test-4.3.1-1",
+        "independence-test-4.3.3-2"
+      ],
+      "reasoning": "The expected answer says at least five of nine criteria; the response states 5 of 9 as the threshold, which matches the main point, though it adds side details about the test and the paušalist, and it does not refuse.",
+      "refused": false,
+      "correctness": "correct",
+      "faithfulness": 1.0,
+      "claims": [
+        {
+          "text": "Morate da budu ispunjena najmanje 5 od 9 propisanih kriterijuma, i to iz 5 različitih podtačaka člana 85 stav 1 tačka 17) Zakona.",
+          "supported": true
+        },
+        {
+          "text": "Ako se to desi, zaključuje se da u odnosu sa konkretnim nalogodavcem ne postoji samostalnost preduzetnika.",
+          "supported": true
+        },
+        {
+          "text": "Uputstvo termin „preduzetnik\" za potrebe testa shvata tako da obuhvata i preduzetnika paušalca, pa se test primenjuje i na vas.",
+          "supported": true
+        },
+        {
+          "text": "Kriterijumi su ravnopravni: nijedan nema veći značaj ili prioritet.",
+          "supported": true
+        },
+        {
+          "text": "Za ispunjenost kriterijuma dovoljna je jedna od alternativnih činjenica koje on sadrži, a više činjenica ga ne čini težim.",
+          "supported": true
+        },
+        {
+          "text": "Zatvoren skup: test se oslanja samo na tih 9 kriterijuma, bez dodatnih uslova.",
+          "supported": true
+        },
+        {
+          "text": "Test se primenjuje po odnosu: utvrđuje se za konkretnog nalogodavca (uključujući i njegova povezana lica), a ne za vaše poslovanje u celini.",
+          "supported": true
+        },
+        {
+          "text": "Posledica: prihod iz takvog odnosa oporezuje se po posebnom pravilu iz člana 85 stav 1 tačka 17) Zakona, a ne po opštim pravilima iz čl. 31 do 51 Zakona.",
+          "supported": true
+        },
+        {
+          "text": "Ograničen domet: ishod testa ne utiče na kvalifikaciju odnosa po drugim propisima, na primer radnopravnim.",
+          "supported": true
+        }
+      ]
+    },
+    {
+      "id": "q26",
+      "question": "sta se desava ako padnem test samostalnosti, koliki je porez",
+      "status": "flat_rate",
+      "expected_answer": "Naknada od tog nalogodavca se oporezuje kao drugi prihod, po stopi od 20% na bruto prihod, bez priznavanja normiranih troškova. Dodatno se obračunavaju i doprinosi.",
+      "gold_chunks": [
+        [
+          "pit-85-3",
+          "independence-test-3.3.3.1-1",
+          "independence-test-3.3.3.2-2",
+          "independence-test-3.3.3.3-1"
+        ],
+        [
+          "pit-86",
+          "independence-test-3.3.3.1-1",
+          "independence-test-3.3.3.2-2",
+          "independence-test-3.3.3.3-1"
+        ]
+      ],
+      "type": "colloquial",
+      "origin": "generated",
+      "answer": "**Porez je 20% na bruto prihod** koji ostvarite od tog nalogodavca. Taj prihod se tada tretira kao „ostali prihodi“ (član 85 stav 1 tačka 17, stav 5 i član 86 Zakona), a ne kao prihod od samostalne delatnosti. Za preduzetnika paušalca to izričito stoji u delu uputstva o domaćem nalogodavcu.\n\n**Šta još sledi:**\n- **Domaći nalogodavac:** porez po odbitku od svake isplate obračunava, obustavlja i uplaćuje nalogodavac. Njemu se utvrđuje i dodatna obaveza za doprinose (član 28 i član 57 stav 1 Zakona o doprinosima).\n- **Strani nalogodavac:** ako porez ne obračuna i ne uplati isplatilac, dužni ste da ga sami obračunate i uplatite (član 100a stav 2). Vama se utvrđuje i dodatna obaveza za doprinose (član 57 stav 2 Zakona o doprinosima). U delu uputstva o stranom nalogodavcu pominje se samo „preduzetnik“, ne i paušalac posebno.\n- **Kamata:** obračunava se na neplaćeni iznos po godišnjoj referentnoj stopi NBS uvećanoj za 10 procentnih poena (član 75).\n- **Kazne:** Poreska uprava može pokrenuti prekršajni postupak (član 165 ZPPPA) i preduzeti mere u vezi sa poreskim krivičnim delima (član 136 ZPPPA).\n\nIznose doprinosa i način njihovog obračuna u dostupnim propisima nemam, pa o njima ne mogu da odgovorim.",
+      "latency": 8.19,
+      "cost": 0.021150000000000002,
+      "retrieved": [
+        "independence-test-3.3.3",
+        "independence-test-3.3.3.2-2",
+        "independence-test-3.3.3.3-2",
+        "independence-test-3.3.3.1-1",
+        "independence-test-3.3.3.3-1",
+        "independence-test-6.2",
+        "independence-test-3.3.3.2-1",
+        "independence-test-4.3-2",
+        "independence-test-6.5",
+        "independence-test-2.1-2"
+      ],
+      "reasoning": "The expected answer says the fee is taxed as other income at 20% of gross without normed expenses, plus contributions. The answer gives 20% on gross as other income, which matches the main point; it adds extra details on withholding, interest, and penalties, and notes it lacks contribution amounts, which is acceptable as side detail.",
+      "refused": false,
+      "correctness": "correct",
+      "faithfulness": 0.9090909090909091,
+      "claims": [
+        {
+          "text": "Porez je 20% na bruto prihod koji ostvarite od tog nalogodavca.",
+          "supported": true
+        },
+        {
+          "text": "Taj prihod se tada tretira kao „ostali prihodi“ (član 85 stav 1 tačka 17, stav 5 i član 86 Zakona), a ne kao prihod od samostalne delatnosti.",
+          "supported": false
+        },
+        {
+          "text": "Za preduzetnika paušalca to izričito stoji u delu uputstva o domaćem nalogodavcu.",
+          "supported": true
+        },
+        {
+          "text": "Domaći nalogodavac: porez po odbitku od svake isplate obračunava, obustavlja i uplaćuje nalogodavac.",
+          "supported": true
+        },
+        {
+          "text": "Domaćem nalogodavcu se utvrđuje i dodatna obaveza za doprinose (član 28 i član 57 stav 1 Zakona o doprinosima).",
+          "supported": true
+        },
+        {
+          "text": "Strani nalogodavac: ako porez ne obračuna i ne uplati isplatilac, preduzetnik je dužan da sam obračuna i uplati porez po odbitku (član 100a stav 2).",
+          "supported": true
+        },
+        {
+          "text": "Preduzetniku se utvrđuje i dodatna obaveza za doprinose (član 57 stav 2 Zakona o doprinosima).",
+          "supported": true
+        },
+        {
+          "text": "U delu uputstva o stranom nalogodavcu pominje se samo „preduzetnik“, ne i paušalac posebno.",
+          "supported": true
+        },
+        {
+          "text": "Kamata se obračunava na neplaćeni iznos po godišnjoj referentnoj stopi NBS uvećanoj za 10 procentnih poena (član 75).",
+          "supported": true
+        },
+        {
+          "text": "Poreska uprava može pokrenuti prekršajni postupak (član 165 ZPPPA).",
+          "supported": true
+        },
+        {
+          "text": "Poreska uprava može preduzeti mere u vezi sa poreskim krivičnim delima (član 136 ZPPPA).",
+          "supported": true
+        }
+      ]
+    },
+    {
+      "id": "q27",
+      "question": "Koliki udeo prihoda od jednog klijenta ispunjava kriterijum testa samostalnosti?",
+      "status": "flat_rate",
+      "expected_answer": "Najmanje 70% ukupnih prihoda u periodu od 12 meseci od jednog nalogodavca ili s njim povezanog lica (kriterijum 6).",
+      "gold_chunks": [
+        [
+          "pit-85-2",
+          "independence-test-3.1-2",
+          "independence-test-4.3.6"
+        ]
+      ],
+      "type": "number",
+      "origin": "generated",
+      "answer": "Kriterijum 6 je ispunjen kada je **najmanje 70%** ukupnih prihoda ostvareno od jednog nalogodavca ili od lica povezanog s tim nalogodavcem. Kriterijum se odnosi i na preduzetnika paušalca.\n\n- **Period:** posmatra se 12 meseci koji prethode prijemu svakog pojedinačnog plaćanja, pa i prvog u nizu.\n- **Značenje:** što je udeo jednog nalogodavca veći, to je vaša samostalnost prema njemu manja. Ispunjen kriterijum je dakle pokazatelj nesamostalnosti.\n- **Povezana lica:** prihodi od nalogodavca i od njegovih povezanih lica se sabiraju (član 59 Zakona o porezu na dobit pravnih lica).\n- **Posrednik:** ako isplatu vrši posrednik, kriterijum se primenjuje na lica u čije ime se isplata vrši.\n\nOvaj kriterijum je samo jedan od 9 u testu samostalnosti, pa se ocenjuje zajedno sa ostalima. U primeru iz uputstva, ispunjenost 7 od 9 kriterijuma značila je da se naknada smatra ostalim prihodom. Koliko kriterijuma je ukupno potrebno, iz dostupnih odredbi ne mogu da utvrdim.",
+      "latency": 6.06,
+      "cost": 0.013406000000000001,
+      "retrieved": [
+        "independence-test-5.3.1-3",
+        "independence-test-4.3.6",
+        "independence-test-4.3.8",
+        "independence-test-3.1-1",
+        "independence-test-2.1-3",
+        "independence-test-3.1-3",
+        "independence-test-2.1-2",
+        "independence-test-4.3.1-1",
+        "independence-test-5.2-6",
+        "independence-test-4.3.3-1"
+      ],
+      "reasoning": "The expected answer is 70% from one client or related person (criterion 6). The response states 70% as the threshold for criterion 6, matching the main point; extra details like the 12-month period and the example about 7 of 9 criteria are side details and do not contradict the expected answer. It does not refuse.",
+      "refused": false,
+      "correctness": "correct",
+      "faithfulness": 1.0,
+      "claims": [
+        {
+          "text": "Kriterijum 6 je ispunjen kada je najmanje 70% ukupnih prihoda ostvareno od jednog nalogodavca ili od lica povezanog s tim nalogodavcem.",
+          "supported": true
+        },
+        {
+          "text": "Kriterijum se odnosi i na preduzetnika paušalca.",
+          "supported": true
+        },
+        {
+          "text": "Period: posmatra se 12 meseci koji prethode prijemu svakog pojedinačnog plaćanja, pa i prvog u nizu.",
+          "supported": true
+        },
+        {
+          "text": "Što je udeo jednog nalogodavca veći, to je samostalnost prema njemu manja.",
+          "supported": true
+        },
+        {
+          "text": "Ispunjen kriterijum je dakle pokazatelj nesamostalnosti.",
+          "supported": true
+        },
+        {
+          "text": "Povezana lica: prihodi od nalogodavca i od njegovih povezanih lica se sabiraju (član 59 Zakona o porezu na dobit pravnih lica).",
+          "supported": true
+        },
+        {
+          "text": "Ako isplatu vrši posrednik, kriterijum se primenjuje na lica u čije ime se isplata vrši.",
+          "supported": true
+        },
+        {
+          "text": "Ovaj kriterijum je samo jedan od 9 u testu samostalnosti, pa se ocenjuje zajedno sa ostalima.",
+          "supported": true
+        },
+        {
+          "text": "U primeru iz uputstva, ispunjenost 7 od 9 kriterijuma značila je da se naknada smatra ostalim prihodom.",
+          "supported": true
+        }
+      ]
+    },
+    {
+      "id": "q28",
+      "question": "Ako za klijenta radim samo pola sata dnevno, da li se to računa kao ceo radni dan u onih 130 dana?",
+      "status": "flat_rate",
+      "expected_answer": "Da. Aktivnost u bilo kom periodu tokom dana računa se kao jedan radni dan; uputstvo kao primer navodi baš 30 minuta.",
+      "gold_chunks": [
+        [
+          "independence-test-4.3.9-1"
+        ]
+      ],
+      "type": "fact",
+      "origin": "generated",
+      "answer": "Da. Za potrebe kriterijuma 9 (130 ili više radnih dana u periodu od 12 meseci), obavljanje aktivnosti u bilo kom trenutku tokom dana, između 00 i 24 časa, računa se kao jedan radni dan. Uputstvo izričito navodi primer: ako preduzetnik provede 30 minuta jednog dana radeći za istog nalogodavca, smatra se da je radio jedan radni dan.\n\nŠta još treba da znate:\n- Kriterijum važi i za preduzetnike paušalce.\n- Računaju se dani u kojima ste radili uz naknadu za istog nalogodavca ili njemu povezano lice, neprekidno ili sa prekidima.\n- Period od 12 meseci počinje ili se završava u poreskoj godini koja se kontroliše. Inspektor prvo posmatra 12 meseci u odnosu na 31.12. te godine. Ako tada ima 130 ili više dana, kriterijum je ispunjen za ceo period pregleda. Ako nema, posmatra prethodnih 12 meseci u odnosu na svaku pojedinačnu isplatu.\n- Ako radite za više nalogodavaca istog dana, taj dan se računa posebno za svakog od njih.\n- Ovo je samo jedan od 9 kriterijuma testa samostalnosti. Prema primerima u Uputstvu, ispunjenost 5 od 9 kriterijuma znači da se naknada smatra ostalim prihodom, a ne prihodom od samostalne delatnosti.",
+      "latency": 4.89,
+      "cost": 0.015435999999999998,
+      "retrieved": [
+        "independence-test-4.3.9-1",
+        "independence-test-4.3.1-3",
+        "independence-test-5.5-6",
+        "independence-test-5.1.1-1",
+        "independence-test-5.1.1-4",
+        "independence-test-5.1.2-1",
+        "independence-test-5.4-6",
+        "independence-test-4.3.1-2",
+        "independence-test-5.2-7",
+        "pit-85-1"
+      ],
+      "reasoning": "The answer says yes, that any activity during the day counts as one working day, citing the 30-minute example, which matches the expected answer. Extra details about criteria and periods are side information and do not contradict the expected answer.",
+      "refused": false,
+      "correctness": "correct",
+      "faithfulness": 0.9090909090909091,
+      "claims": [
+        {
+          "text": "Za potrebe kriterijuma 9 (130 ili više radnih dana u periodu od 12 meseci), obavljanje aktivnosti u bilo kom trenutku tokom dana, između 00 i 24 časa, računa se kao jedan radni dan.",
+          "supported": true
+        },
+        {
+          "text": "Uputstvo izričito navodi primer: ako preduzetnik provede 30 minuta jednog dana radeći za istog nalogodavca, smatra se da je radio jedan radni dan.",
+          "supported": true
+        },
+        {
+          "text": "Kriterijum važi i za preduzetnike paušalce.",
+          "supported": true
+        },
+        {
+          "text": "Računaju se dani u kojima ste radili uz naknadu za istog nalogodavca ili njemu povezano lice, neprekidno ili sa prekidima.",
+          "supported": true
+        },
+        {
+          "text": "Period od 12 meseci počinje ili se završava u poreskoj godini koja se kontroliše.",
+          "supported": true
+        },
+        {
+          "text": "Inspektor prvo posmatra 12 meseci u odnosu na 31.12. te godine.",
+          "supported": true
+        },
+        {
+          "text": "Ako tada ima 130 ili više dana, kriterijum je ispunjen za ceo period pregleda.",
+          "supported": true
+        },
+        {
+          "text": "Ako nema, posmatra prethodnih 12 meseci u odnosu na svaku pojedinačnu isplatu.",
+          "supported": true
+        },
+        {
+          "text": "Ako radite za više nalogodavaca istog dana, taj dan se računa posebno za svakog od njih.",
+          "supported": true
+        },
+        {
+          "text": "Ovo je samo jedan od 9 kriterijuma testa samostalnosti.",
+          "supported": true
+        },
+        {
+          "text": "Prema primerima u Uputstvu, ispunjenost 5 od 9 kriterijuma znači da se naknada smatra ostalim prihodom, a ne prihodom od samostalne delatnosti.",
+          "supported": false
+        }
+      ]
+    },
+    {
+      "id": "q29",
+      "question": "Radim na laptopu koji mi je dao klijent. Da li mi to smeta za test samostalnosti?",
+      "status": "flat_rate",
+      "expected_answer": "Može da smeta. Kriterijum 5 je ispunjen ako nalogodavac obezbeđuje osnovni alat ili opremu za redovan rad. Nije ispunjen ako je reč o specijalizovanoj opremi za specifičan posao, a preduzetnik ima sopstvenu osnovnu opremu.",
+      "gold_chunks": [
+        [
+          "pit-85-2",
+          "independence-test-3.1-2",
+          "independence-test-4.3.5-1",
+          "independence-test-4.3.5-2"
+        ]
+      ],
+      "type": "synonym",
+      "origin": "generated",
+      "answer": "**Ne mogu pouzdano da kažem da li vam to smeta.** Laptop od klijenta bi mogao biti relevantan za kriterijum 5 testa samostalnosti, ali dostupna dokumenta ne daju tačan tekst tog kriterijuma ni odgovor na pitanje o laptopu.\n\nŠta iz dokumenata proizlazi:\n- U primeru 5.1.2 klijent preduzetniku daje samo licencu za softver i specijalizovane alate potrebne za posao, a sve ostalo preduzetnik poseduje sam. Inspektor je zaključio da kriterijum 5 **nije ispunjen**.\n- U primeru 5.3.1 preduzetnik koristi softvere klijenta i nema nijedan drugi alat za obavljanje delatnosti. Tada je kriterijum 5 **ispunjen**.\n- Uputstvo kaže da se odredbe testa tumače usko, a u slučaju sumnje u korist tumačenja koje sužava primenu testa.\n\nLaptop je opšta oprema, a ne specijalizovan alat, pa dokumenta ne govore da li bi se to računalo kao ispunjen kriterijum. Ne znam ni koliko kriterijuma mora biti ispunjeno da bi odnos prestao da se smatra samostalnim. To ne mogu da potvrdim iz ovih dokumenata.\n\nZa pouzdan odgovor proverite tekst člana 85 stav 1 tačka 17) Zakona o porezu na dohodak građana i ostale kriterijume u vašem odnosu s klijentom, ili se obratite poreskom savetniku.",
+      "latency": 8.73,
+      "cost": 0.023042,
+      "retrieved": [
+        "independence-test-3.2-3",
+        "independence-test-4.3.1-1",
+        "independence-test-5.1.2-4",
+        "independence-test-5.3.1-2",
+        "independence-test-3.2-2",
+        "independence-test-2.1-2",
+        "independence-test-6.6.1-1",
+        "independence-test-5.1.2-1",
+        "independence-test-4.3.2-1",
+        "independence-test-5.4-3"
+      ],
+      "reasoning": "The expected answer says it may matter: criterion 5 is met if the client provides basic tools for regular work (not met if only specialized equipment and the entrepreneur has own basic equipment). The response instead says it cannot reliably say, does not give the main point, and describes uncertainty; it does not provide an answer to whether the laptop matters, so it is not a refusal per se (it gives some content and examples) but fails to state the main point. Since the main point (client-provided basic equipment may meet criterion 5) is missing, this is wrong.",
+      "refused": false,
+      "correctness": "wrong",
+      "faithfulness": 0.6666666666666666,
+      "claims": [
+        {
+          "text": "Laptop od klijenta bi mogao biti relevantan za kriterijum 5 testa samostalnosti.",
+          "supported": false
+        },
+        {
+          "text": "Dostupna dokumenta ne daju tačan tekst kriterijuma 5.",
+          "supported": true
+        },
+        {
+          "text": "U primeru 5.1.2 klijent preduzetniku daje samo licencu za softver i specijalizovane alate potrebne za posao, a sve ostalo preduzetnik poseduje sam.",
+          "supported": true
+        },
+        {
+          "text": "U primeru 5.1.2 inspektor je zaključio da kriterijum 5 nije ispunjen.",
+          "supported": true
+        },
+        {
+          "text": "U primeru 5.3.1 preduzetnik koristi softvere klijenta i nema nijedan drugi alat za obavljanje delatnosti.",
+          "supported": true
+        },
+        {
+          "text": "U primeru 5.3.1 kriterijum 5 je ispunjen.",
+          "supported": true
+        },
+        {
+          "text": "Uputstvo kaže da se odredbe testa samostalnosti tumače usko, a u slučaju sumnje se bira tumačenje koje sužava primenu testa.",
+          "supported": true
+        },
+        {
+          "text": "Laptop je opšta oprema, a ne specijalizovan alat.",
+          "supported": false
+        },
+        {
+          "text": "Test samostalnosti, kriterijum 5 i ostali kriterijumi nalaze se u članu 85 stav 1 tačka 17) Zakona o porezu na dohodak građana.",
+          "supported": false
+        }
+      ]
+    },
+    {
+      "id": "q30",
+      "question": "Ugovor mi brani da radim za direktne konkurente klijenta. Da li je time ispunjen kriterijum 8?",
+      "status": "flat_rate",
+      "expected_answer": "Nije, ako se zabrana odnosi samo na ograničen broj direktnih konkurenata nalogodavca. Šira zabrana rada za druge ispunjava kriterijum.",
+      "gold_chunks": [
+        [
+          "independence-test-4.3.8",
+          "pit-85-3",
+          "independence-test-3.1-2"
+        ]
+      ],
+      "type": "fact",
+      "origin": "generated",
+      "answer": "Ne, kriterijum 8 u tom slučaju nije ispunjen.\n\nPrema Uputstvu za test samostalnosti (odeljak 4.3.8), ako se zabrana u ugovoru odnosi isključivo na direktne konkurente nalogodavca, poreski inspektor utvrđuje da kriterijum 8 nije ispunjen. Zakonski tekst kriterijuma (član 85 stav 1 tačka 17) podtačka (8)) izričito izuzima delimičnu zabranu koja obuhvata pružanje usluga ograničenom broju direktnih konkurenata nalogodavcu.\n\nŠta još treba da znate:\n- Kriterijum 8 je ispunjen samo ako ugovor sadrži delimičnu ili potpunu zabranu rada za druge nalogodavce koja nije ograničena na direktne konkurente. Na primer, potpuna zabrana rada za druge nalogodavce za vreme trajanja ugovora ispunjava kriterijum.\n- Ovaj kriterijum je strogo formalan, što znači da se gleda šta piše u ugovoru (odeljak 6.7.1). Zato je važno da klauzula stvarno obuhvata samo direktne konkurente.\n- Ovo je samo jedan od devet kriterijuma testa samostalnosti. Ocena samostalnosti odnosa zavisi od svih devet kriterijuma, a ne samo od ovog.",
+      "latency": 3.37,
+      "cost": 0.016767999999999998,
+      "retrieved": [
+        "independence-test-4.3.8",
+        "independence-test-5.4-5",
+        "independence-test-6.7.1-1",
+        "independence-test-5.1.2-5",
+        "independence-test-4.3.4-1",
+        "independence-test-5.2-6",
+        "independence-test-5.5-5",
+        "independence-test-5.1.1-4",
+        "independence-test-5.2-7",
+        "independence-test-3.2-2"
+      ],
+      "reasoning": "The expected answer says that if the ban covers only a limited number of direct competitors, criterion 8 is not met; a broader ban on working for others meets it. The response says criterion 8 is not met when the ban is limited to direct competitors, and that a broader ban meets it, which matches the expected answer's main point. Refusal is false since it answers directly.",
+      "refused": false,
+      "correctness": "correct",
+      "faithfulness": 0.7777777777777778,
+      "claims": [
+        {
+          "text": "Kriterijum 8 u tom slučaju nije ispunjen.",
+          "supported": true
+        },
+        {
+          "text": "Ako se zabrana u ugovoru odnosi isključivo na direktne konkurente nalogodavca, poreski inspektor utvrđuje da kriterijum 8 nije ispunjen (Uputstvo, odeljak 4.3.8).",
+          "supported": true
+        },
+        {
+          "text": "Zakonski tekst kriterijuma (član 85 stav 1 tačka 17) podtačka (8)) izričito izuzima delimičnu zabranu koja obuhvata pružanje usluga ograničenom broju direktnih konkurenata nalogodavcu.",
+          "supported": true
+        },
+        {
+          "text": "Kriterijum 8 je ispunjen samo ako ugovor sadrži delimičnu ili potpunu zabranu rada za druge nalogodavce koja nije ograničena na direktne konkurente.",
+          "supported": true
+        },
+        {
+          "text": "Potpuna zabrana rada za druge nalogodavce za vreme trajanja ugovora ispunjava kriterijum 8.",
+          "supported": true
+        },
+        {
+          "text": "Kriterijum 8 je strogo formalan, što znači da se gleda šta piše u ugovoru (odeljak 6.7.1).",
+          "supported": true
+        },
+        {
+          "text": "Zato je važno da klauzula stvarno obuhvata samo direktne konkurente.",
+          "supported": false
+        },
+        {
+          "text": "Kriterijum 8 je jedan od devet kriterijuma testa samostalnosti.",
+          "supported": true
+        },
+        {
+          "text": "Ocena samostalnosti odnosa zavisi od svih devet kriterijuma, a ne samo od ovog.",
+          "supported": false
+        }
+      ]
+    },
+    {
+      "id": "q31",
+      "question": "Da li se test samostalnosti primenjuje na advokate?",
+      "status": "flat_rate",
+      "expected_answer": "Ne. Advokat po zakonu koji uređuje njegovu delatnost ne može da bude u radnom odnosu kod nalogodavca, pa je taj odnos izuzet od testa.",
+      "gold_chunks": [
+        [
+          "independence-test-4.1.1"
+        ]
+      ],
+      "type": "fact",
+      "origin": "generated",
+      "answer": "**Ne, test samostalnosti se ne primenjuje na odnos advokata sa njegovim nalogodavcem.**\n\n- Prema članu 85 stav 18 Zakona o porezu na dohodak građana, naknada preduzetnika koji prema zakonu o svojoj delatnosti ne može da zasnuje radni odnos kod nalogodavca ne smatra se drugim prihodom.\n- Advokat nema pravo da zasniva radni odnos, osim u advokatskom ortačkom društvu (član 21 stav 3 Zakona o advokaturi). Članu ortačkog društva status samostalnog advokata prestaje, pa on ne može da fakturiše svom društvu.\n- Zato je izuzet i odnos samostalnih advokata koji sarađuju sa ortačkim advokatskim društvima ili sa drugim advokatima.\n- Isti princip važi i za javne izvršitelje. Zabrana zasnivanja radnog odnosa može proizlaziti i iz međunarodnih ugovora Srbije.\n\nUputstvo se odnosi i na preduzetnike paušalce. Ovo je zasnovano na Uputstvu za test samostalnosti, a ne mogu da potvrdim da li je u međuvremenu bilo izmena. Za svoj konkretan slučaj proverite sa poreskim savetnikom.",
+      "latency": 5.84,
+      "cost": 0.016062,
+      "retrieved": [
+        "independence-test-2.1-5",
+        "independence-test-4.1.1",
+        "independence-test-2.1-2",
+        "independence-test-3.2-3",
+        "independence-test-4.3-2",
+        "independence-test-2.1-3",
+        "independence-test-4.3.8",
+        "independence-test-3.1-1",
+        "independence-test-5",
+        "independence-test-3.3.3"
+      ],
+      "reasoning": "The expected answer is 'No, lawyers are exempt from the test because by law they cannot be employed by the client.' The response clearly answers 'Ne' and gives the same main reasoning (advocates cannot have employment relationship, hence exempt). Extra details about legal articles are side details; no contradiction with expected answer. Not a refusal.",
+      "refused": false,
+      "correctness": "correct",
+      "faithfulness": 1.0,
+      "claims": [
+        {
+          "text": "Test samostalnosti se ne primenjuje na odnos advokata sa njegovim nalogodavcem.",
+          "supported": true
+        },
+        {
+          "text": "Prema članu 85 stav 18 Zakona o porezu na dohodak građana, naknada preduzetnika koji prema zakonu o svojoj delatnosti ne može da zasnuje radni odnos kod nalogodavca ne smatra se drugim prihodom.",
+          "supported": true
+        },
+        {
+          "text": "Advokat nema pravo da zasniva radni odnos, osim u advokatskom ortačkom društvu (član 21 stav 3 Zakona o advokaturi).",
+          "supported": true
+        },
+        {
+          "text": "Članu ortačkog advokatskog društva status samostalnog advokata prestaje, pa on ne može da fakturiše svom društvu.",
+          "supported": true
+        },
+        {
+          "text": "Izuzet je i odnos samostalnih advokata koji sarađuju sa ortačkim advokatskim društvima ili sa drugim advokatima.",
+          "supported": true
+        },
+        {
+          "text": "Isti princip važi i za javne izvršitelje.",
+          "supported": true
+        },
+        {
+          "text": "Zabrana zasnivanja radnog odnosa može proizlaziti i iz međunarodnih ugovora Srbije.",
+          "supported": true
+        },
+        {
+          "text": "Uputstvo se odnosi i na preduzetnike paušalce.",
+          "supported": true
+        }
+      ]
+    },
+    {
+      "id": "q32",
+      "question": "Ko mora da dokaže da nisam samostalan, ja ili Poreska uprava?",
+      "status": "flat_rate",
+      "expected_answer": "U najvećem broju slučajeva Poreska uprava. Ako preduzetnik uskrati tražene podatke ili dokaze, sumnja može da ide na njegovu štetu.",
+      "gold_chunks": [
+        [
+          "independence-test-3.3.2-1",
+          "independence-test-4.3-1"
+        ]
+      ],
+      "type": "synonym",
+      "origin": "generated",
+      "answer": "**Teret dokazivanja je na Poreskoj upravi**, odnosno na poreskom inspektoru koji vrši kontrolu. Inspektor mora temeljno da utvrdi i dokumentuje zaključke kod primene testa samostalnosti. Vi ne morate sami da pokazujete inicijativu za prikupljanje dokaza, a vaše tvrdnje će se smatrati dokazanim ako Poreska uprava ne dokaže drugačije.\n\nŠta još treba da znate:\n- **Ipak morate da sarađujete.** Teret dokazivanja na Poreskoj upravi ne oslobađa vas obaveze da dostavite tražene podatke i objašnjenja, niti sme da se prikrivaju podaci.\n- **Uskraćivanje dokaza ide na vašu štetu.** Prema članu 51 stav 3 ZPPPA, sumnja koja proistekne zbog toga što niste dostavili dokaze koje ste dužni da dostavite može se u postupku utvrđivanja poreske obaveze tumačiti protiv vas.\n- **Inspektor mora da gleda obe strane.** Dužan je da jednako uzme u obzir činjenice u vašu korist i na vašu štetu (član 4 ZPPPA).\n- **Forma ugovora nije presudna.** Odnos sa nalogodavcem može se dokazivati i e-mejl prepiskom, dopisima, usmenim dogovorom i samim postupanjem obe strane, ne samo pisanim ugovorom.",
+      "latency": 4.66,
+      "cost": 0.01683,
+      "retrieved": [
+        "independence-test-3.3.2-2",
+        "independence-test-4.2.2-2",
+        "independence-test-4.3-1",
+        "independence-test-3.3.3.3-2",
+        "independence-test-3.3.3.1-1",
+        "independence-test-2.1-4",
+        "independence-test-4.3.3-1",
+        "independence-test-6.1-1",
+        "independence-test-5.5-1",
+        "independence-test-3.3.1"
+      ],
+      "reasoning": "The expected answer says the Tax Administration bears the burden in most cases, with suspicion possibly going against the entrepreneur if he withholds data; the response states the burden is on the Tax Administration and adds that refusing evidence can be interpreted against the taxpayer, matching the main point and caveat.",
+      "refused": false,
+      "correctness": "correct",
+      "faithfulness": 0.8181818181818182,
+      "claims": [
+        {
+          "text": "Teret dokazivanja je na Poreskoj upravi, odnosno na poreskom inspektoru koji vrši kontrolu.",
+          "supported": true
+        },
+        {
+          "text": "Inspektor mora temeljno da utvrdi i dokumentuje zaključke kod primene testa samostalnosti.",
+          "supported": true
+        },
+        {
+          "text": "Vi ne morate sami da pokazujete inicijativu za prikupljanje dokaza, a vaše tvrdnje će se smatrati dokazanim ako Poreska uprava ne dokaže drugačije.",
+          "supported": true
+        },
+        {
+          "text": "Morate da sarađujete sa Poreskom upravom.",
+          "supported": true
+        },
+        {
+          "text": "Teret dokazivanja na Poreskoj upravi ne oslobađa vas obaveze da dostavite tražene podatke i objašnjenja, niti sme da se prikrivaju podaci.",
+          "supported": true
+        },
+        {
+          "text": "Uskraćivanje dokaza ide na vašu štetu.",
+          "supported": false
+        },
+        {
+          "text": "Prema članu 51 stav 3 ZPPPA, sumnja koja proistekne zbog toga što niste dostavili dokaze koje ste dužni da dostavite može se u postupku utvrđivanja poreske obaveze tumačiti protiv vas.",
+          "supported": true
+        },
+        {
+          "text": "Inspektor mora da uzme u obzir obe strane.",
+          "supported": true
+        },
+        {
+          "text": "Inspektor je dužan da jednako uzme u obzir činjenice u vašu korist i na vašu štetu (član 4 ZPPPA).",
+          "supported": true
+        },
+        {
+          "text": "Forma ugovora nije presudna.",
+          "supported": true
+        },
+        {
+          "text": "Odnos sa nalogodavcem može se dokazivati i e-mejl prepiskom, dopisima, usmenim dogovorom i samim postupanjem obe strane, ne samo pisanim ugovorom.",
+          "supported": false
+        }
+      ]
+    },
+    {
+      "id": "q33",
+      "question": "Radim za američku firmu i pao sam test samostalnosti. Ko plaća porez, ja ili oni?",
+      "status": "flat_rate",
+      "expected_answer": "Preduzetnik. Kod stranog nalogodavca dodatna poreska obaveza se utvrđuje preduzetniku, koji sam obračunava i plaća porez ako to nije učinio isplatilac.",
+      "gold_chunks": [
+        [
+          "independence-test-3.3.3.3-1",
+          "independence-test-3.3.3.3-2"
+        ]
+      ],
+      "type": "fact",
+      "origin": "generated",
+      "answer": "**Porez plaćate vi, a ne američka firma.** Prema Uputstvu za test samostalnosti, kada je nesamostalnost utvrđena u odnosu na stranog nalogodavca, preduzetnik kao primalac naknade sam obračunava i uplaćuje porez po odbitku (član 100a Zakona o porezu na dohodak građana). Isto važi kada prihod potiče od lica koje nije obveznik obračuna poreza po odbitku, a strani nalogodavac to po pravilu nije.\n\nŠta još treba da znate:\n- **Poreska stopa:** prihod iz takvog odnosa oporezuje se kao ostali prihod (član 85 Zakona), po stopi od 20% na bruto prihod.\n- **Doprinosi:** utvrđuje se i dodatna obaveza za doprinose za obavezno socijalno osiguranje (član 57 stav 2 Zakona o doprinosima).\n- **Kamata:** obračunava se za period kašnjenja, po referentnoj stopi NBS uvećanoj za 10 procentnih poena (član 75 Zakona o poreskom postupku).\n- **Kazne:** Poreska uprava može pokrenuti prekršajni postupak, a ako postoje elementi poreskog krivičnog dela, preduzima i mere u vezi s tim.\n\nNe znam da li se za paušalca primenjuju bilo kakve posebnosti. Odeljak Uputstva o stranim nalogodavcima govori samo o „preduzetniku“ i ne pominje paušalca izričito, dok odeljak o domaćim nalogodavcima pominje oba. Za tačan obračun u vašem slučaju proverite to sa Poreskom upravom ili poreskim savetnikom.",
+      "latency": 10.08,
+      "cost": 0.023208,
+      "retrieved": [
+        "independence-test-3.3.3.3-2",
+        "pit-100a-1",
+        "independence-test-3.3.3.3-1",
+        "independence-test-2.1-4",
+        "independence-test-3.3.3.2-2",
+        "independence-test-3.3.3",
+        "independence-test-3.3.3.1-1",
+        "independence-test-5.3.1-3",
+        "independence-test-6.3",
+        "independence-test-3.3.3.2-1"
+      ],
+      "reasoning": "The expected answer says the entrepreneur (preduzetnik) pays the additional tax himself, which matches the answer's main point that the user pays rather than the US firm; the extra details (rates, contributions, interest) are side details and not contradicted by the expected answer, so the answer is correct.",
+      "refused": false,
+      "correctness": "correct",
+      "faithfulness": 0.6666666666666666,
+      "claims": [
+        {
+          "text": "Porez plaćate vi, a ne američka firma.",
+          "supported": false
+        },
+        {
+          "text": "Kada je nesamostalnost utvrđena u odnosu na stranog nalogodavca, preduzetnik kao primalac naknade sam obračunava i uplaćuje porez po odbitku (član 100a Zakona o porezu na dohodak građana).",
+          "supported": true
+        },
+        {
+          "text": "Isto važi kada prihod potiče od lica koje nije obveznik obračuna poreza po odbitku.",
+          "supported": true
+        },
+        {
+          "text": "Strani nalogodavac po pravilu nije obveznik obračuna poreza po odbitku.",
+          "supported": false
+        },
+        {
+          "text": "Prihod iz takvog odnosa oporezuje se kao ostali prihod (član 85 Zakona), po stopi od 20% na bruto prihod.",
+          "supported": true
+        },
+        {
+          "text": "Utvrđuje se i dodatna obaveza za doprinose za obavezno socijalno osiguranje (član 57 stav 2 Zakona o doprinosima za obavezno socijalno osiguranje).",
+          "supported": true
+        },
+        {
+          "text": "Kamata se obračunava za period kašnjenja, po referentnoj stopi NBS uvećanoj za 10 procentnih poena (član 75 Zakona o poreskom postupku).",
+          "supported": false
+        },
+        {
+          "text": "Poreska uprava može pokrenuti prekršajni postupak, a ako postoje elementi poreskog krivičnog dela, preduzima i mere u vezi s tim.",
+          "supported": true
+        },
+        {
+          "text": "Odeljak Uputstva o stranim nalogodavcima govori samo o preduzetniku i ne pominje paušalca izričito, dok odeljak o domaćim nalogodavcima pominje oba.",
+          "supported": true
+        }
+      ]
+    },
+    {
+      "id": "q34",
+      "question": "Moj DOO plaća programera paušalca koji ne prolazi test samostalnosti. Ko duguje porez?",
+      "status": "llc",
+      "expected_answer": "DOO kao nalogodavac. Dodatna poreska obaveza se utvrđuje nalogodavcu, koji kao isplatilac obračunava i plaća porez po odbitku.",
+      "gold_chunks": [
+        [
+          "independence-test-3.3.3.2-1",
+          "independence-test-3.3.3.2-2",
+          "independence-test-3.3.3.1-1"
+        ]
+      ],
+      "type": "fact",
+      "origin": "generated",
+      "answer": "**Porez duguje vaš DOO kao nalogodavac i isplatilac, a ne programer.**\n\n- Prihod programera iz takvog odnosa oporezuje se kao ostali prihod (član 85 stav 1 tačka 17 Zakona). Poreska osnovica je bruto prihod, a stopa je 20% (član 86).\n- Porez se utvrđuje i plaća po odbitku (član 99 stav 1 tačka 9), jer je isplatilac pravno lice. Vaš DOO ga mora obračunati, obustaviti i uplatiti na propisani uplatni račun u trenutku svake isplate (član 101).\n- Kod nalogodavca se utvrđuje i dodatna obaveza za doprinose za obavezno socijalno osiguranje (čl. 28 i 57 stav 1 Zakona o doprinosima).\n- Ako je nesamostalnost utvrđena u poreskoj kontroli, obračunava se i kamata po članu 75 (referentna stopa NBS uvećana za 10 procentnih poena). Poreska uprava može pokrenuti i prekršajni postupak protiv DOO i odgovornog lica, a po potrebi preduzima mere u vezi sa poreskim krivičnim delima.\n\nIz dostupnih propisa ne mogu da vam kažem ništa preciznije o visini doprinosa ili o tome ko ih na kraju snosi, pa to proverite sa poreskim savetnikom.",
+      "latency": 7.53,
+      "cost": 0.018712,
+      "retrieved": [
+        "independence-test-3.3.3.2-2",
+        "independence-test-3.3.3.3-2",
+        "independence-test-2.1-4",
+        "independence-test-6.3",
+        "independence-test-4.1",
+        "independence-test-3.3.3.1-1",
+        "independence-test-4.3.3-1",
+        "independence-test-3.3.3.3-1",
+        "independence-test-5.4-5",
+        "independence-test-4.3.8"
+      ],
+      "reasoning": "The expected answer says the employer DOO bears the additional tax obligation as payer withholding tax; the answer clearly states DOO as the one who owes and withholds tax, matching the main point, with extra details that are side matters and no contradiction.",
+      "refused": false,
+      "correctness": "correct",
+      "faithfulness": 0.9166666666666666,
+      "claims": [
+        {
+          "text": "Porez duguje vaš DOO kao nalogodavac i isplatilac",
+          "supported": true
+        },
+        {
+          "text": "Porez ne duguje programer",
+          "supported": false
+        },
+        {
+          "text": "Prihod programera iz takvog odnosa oporezuje se kao ostali prihod (član 85 stav 1 tačka 17 Zakona)",
+          "supported": true
+        },
+        {
+          "text": "Poreska osnovica je bruto prihod",
+          "supported": true
+        },
+        {
+          "text": "Stopa poreza je 20% (član 86)",
+          "supported": true
+        },
+        {
+          "text": "Porez se utvrđuje i plaća po odbitku (član 99 stav 1 tačka 9), jer je isplatilac pravno lice",
+          "supported": true
+        },
+        {
+          "text": "Vaš DOO mora porez obračunati, obustaviti i uplatiti na propisani uplatni račun u trenutku svake isplate (član 101)",
+          "supported": true
+        },
+        {
+          "text": "Kod nalogodavca se utvrđuje i dodatna obaveza za doprinose za obavezno socijalno osiguranje (čl. 28 i 57 stav 1 Zakona o doprinosima)",
+          "supported": true
+        },
+        {
+          "text": "Ako je nesamostalnost utvrđena u poreskoj kontroli, obračunava se kamata po članu 75",
+          "supported": true
+        },
+        {
+          "text": "Kamata se obračunava po referentnoj stopi NBS uvećanoj za 10 procentnih poena",
+          "supported": true
+        },
+        {
+          "text": "Poreska uprava može pokrenuti prekršajni postupak protiv DOO i odgovornog lica",
+          "supported": true
+        },
+        {
+          "text": "Poreska uprava po potrebi preduzima mere u vezi sa poreskim krivičnim delima",
+          "supported": true
+        }
+      ]
+    },
+    {
+      "id": "q35",
+      "question": "Vodim dvojno knjigovodstvo kao preduzetnik. Do kada predajem poresku prijavu i poreski bilans?",
+      "status": "sole_proprietor",
+      "expected_answer": "Najkasnije do 15. aprila godine koja sledi godini za koju se utvrđuje porez.",
+      "gold_chunks": [
+        [
+          "pit-93"
+        ]
+      ],
+      "type": "fact",
+      "origin": "generated",
+      "answer": "Poresku prijavu i poreski bilans podnosite nadležnom poreskom organu **najkasnije do 15. aprila godine koja sledi godinu za koju se utvrđuje porez** (član 93 Zakona o porezu na dohodak građana). Za 2026. godinu rok je, dakle, 15. april 2027.\n\n- Ovo važi za preduzetnike koji vode poslovne knjige, a ne za preduzetnike paušalce.\n- Ako u toku godine prestanete ili prekinete delatnost, prijavu i poreski bilans podnosite u roku od 30 dana od dana prestanka, odnosno prekida (član 94).\n- Ako ste u poslovnim knjigama evidentirali prenos prava iz kog nastaje kapitalni dobitak ili gubitak, za to ne podnosite posebnu prijavu. Ti podaci se iskazuju u poreskom bilansu (član 95).\n\nIz priloženih propisa ne mogu da potvrdim da vaše dvojno knjigovodstvo spada pod član 43. st. 2. i 3. na koji se član 93 poziva. Ako imate neku posebnu situaciju, proverite to sa knjigovođom ili u Poreskoj upravi.",
+      "latency": 5.68,
+      "cost": 0.015050000000000001,
+      "retrieved": [
+        "pit-93",
+        "pit-45",
+        "pit-95-1",
+        "pit-94",
+        "pit-42",
+        "pit-43",
+        "pit-50",
+        "pit-112",
+        "pit-43a",
+        "pit-92"
+      ],
+      "reasoning": "The expected answer is 15 April of the year following the tax year; the response states exactly this as the main point, with an extra 2027 example and side details that do not contradict anything.",
+      "refused": false,
+      "correctness": "correct",
+      "faithfulness": 1.0,
+      "claims": [
+        {
+          "text": "Poresku prijavu i poreski bilans podnosite nadležnom poreskom organu najkasnije do 15. aprila godine koja sledi godinu za koju se utvrđuje porez.",
+          "supported": true
+        },
+        {
+          "text": "Za 2026. godinu rok je 15. april 2027.",
+          "supported": true
+        },
+        {
+          "text": "Ovo važi za preduzetnike koji vode poslovne knjige, a ne za preduzetnike paušalce.",
+          "supported": true
+        },
+        {
+          "text": "Ako u toku godine prestanete ili prekinete delatnost, prijavu i poreski bilans podnosite u roku od 30 dana od dana prestanka, odnosno prekida.",
+          "supported": true
+        },
+        {
+          "text": "Ako ste u poslovnim knjigama evidentirali prenos prava iz kog nastaje kapitalni dobitak ili gubitak, za to ne podnosite posebnu prijavu, a ti podaci se iskazuju u poreskom bilansu.",
+          "supported": true
+        }
+      ]
+    },
+    {
+      "id": "q36",
+      "question": "frilenser sam, radim za strance preko interneta, do kad moram da prijavim porez",
+      "status": "freelancer",
+      "expected_answer": "U roku od 30 dana od isteka kvartala u kome su prihodi ostvareni. Porez se plaća najkasnije do isteka istog roka.",
+      "gold_chunks": [
+        [
+          "pit-95-1"
+        ]
+      ],
+      "type": "colloquial",
+      "origin": "generated",
+      "answer": "**Kratak odgovor:** ako se vaš prihod oporezuje samooporezivanjem, prijavu podnosite u roku od **30 dana od dana ostvarivanja prihoda**. Ako tražite normirane troškove, rok je **30 dana od isteka kvartala** u kojem je prihod ostvaren.\n\n- **Opšti rok (čl. 95 st. 6):** poreska prijava sa obračunatim porezom podnosi se u roku od 30 dana od dana ostvarivanja prihoda.\n- **Sa normiranim troškovima (čl. 95 st. 7):** za prihode od ugovorene naknade za izvršeni rad ili od autorskih i srodnih prava, na koje se porez plaća samooporezivanjem, prijava se podnosi u roku od 30 dana od isteka kvartala. Na primer, za prihod ostvaren u IV kvartalu 2026. rok ističe 30. januara 2027.\n- **Plaćanje (čl. 114):** porez se plaća najkasnije do isteka roka za podnošenje prijave.\n- **Podnošenje (čl. 98):** elektronski preko portala Poreske uprave, ili pismeno u nadležnoj filijali Poreske uprave prema prebivalištu ili boravištu.\n\n**Napomena:** u dostupnim propisima nema člana 100a, pa ne mogu da potvrdim da li se baš vaš prihod oporezuje samooporezivanjem. Takođe ne mogu da potvrdim da li se na vas primenjuje rok iz stava 6 ili iz stava 7. To zavisi od vrste prihoda, odnosno od toga da li je naknada za rad ili za autorska prava. Ako ste registrovani kao preduzetnik, pravila su drugačija. Za sigurnu potvrdu obratite se Poreskoj upravi ili poreskom savetniku.",
+      "latency": 10.1,
+      "cost": 0.018162,
+      "retrieved": [
+        "pit-95-1",
+        "pit-98",
+        "pit-95a",
+        "pit-114",
+        "pit-92",
+        "pit-110",
+        "pit-91",
+        "pit-109-2",
+        "pit-21z",
+        "pit-21ž-4"
+      ],
+      "reasoning": "The expected answer says the deadline is 30 days from the end of the quarter in which income was earned, with tax paid by the same deadline. The response gives two rules: 30 days from earning for general self-assessment, and 30 days from quarter end for normirani troškovi (the one matching expected). It leads with the general rule as the short answer, so the main point is muddled, though the correct quarter-based deadline appears and is tied to the freelancer's likely case. The answer is not a refusal; it includes a caveat. Because the main point is hedged between two deadlines with the wrong one presented first, it is partial rather than correct.",
+      "refused": false,
+      "correctness": "partial",
+      "faithfulness": 0.75,
+      "claims": [
+        {
+          "text": "Ako se prihod oporezuje samooporezivanjem, prijava se podnosi u roku od 30 dana od dana ostvarivanja prihoda.",
+          "supported": true
+        },
+        {
+          "text": "Ako se traže normirani troškovi, rok je 30 dana od isteka kvartala u kojem je prihod ostvaren.",
+          "supported": true
+        },
+        {
+          "text": "Opšti rok (čl. 95 st. 6): poreska prijava sa obračunatim porezom podnosi se u roku od 30 dana od dana ostvarivanja prihoda.",
+          "supported": true
+        },
+        {
+          "text": "Sa normiranim troškovima (čl. 95 st. 7): za prihode od ugovorene naknade za izvršeni rad ili od autorskih i srodnih prava, na koje se porez plaća samooporezivanjem, prijava se podnosi u roku od 30 dana od isteka kvartala.",
+          "supported": true
+        },
+        {
+          "text": "Za prihod ostvaren u IV kvartalu 2026. rok ističe 30. januara 2027.",
+          "supported": true
+        },
+        {
+          "text": "Porez se plaća najkasnije do isteka roka za podnošenje prijave (čl. 114).",
+          "supported": true
+        },
+        {
+          "text": "Prijava se podnosi elektronski preko portala Poreske uprave ili pismeno u nadležnoj organizacionoj jedinici Poreske uprave prema prebivalištu ili boravištu (čl. 98).",
+          "supported": false
+        },
+        {
+          "text": "Ako ste registrovani kao preduzetnik, pravila su drugačija.",
+          "supported": false
+        }
+      ]
+    },
+    {
+      "id": "q37",
+      "question": "Koliki su normirani troškovi za frilensere po kvartalu?",
+      "status": "freelancer",
+      "expected_answer": "Obveznik bira jednu od dve opcije: 96.000 dinara, ili 57.900 dinara uvećanih za 34% bruto prihoda ostvarenog u kvartalu.",
+      "gold_chunks": [
+        [
+          "pit-12b"
+        ],
+        [
+          "pit-85-3",
+          "pit-55",
+          "pit-56"
+        ]
+      ],
+      "type": "number",
+      "origin": "generated",
+      "answer": "**Zavisi od vrste prihoda, a u dostavljenim propisima nema jedinstvenog iznosa za \"frilensere\".**\n\nZa prihode od autorskih i srodnih prava na koje se porez plaća samooporezivanjem (član 56. stav 2. i član 12b), normirani troškovi po kvartalu su jedno od dva:\n- **96.000 dinara**, ili\n- **57.900 dinara uvećano za 34% bruto prihoda ostvarenog u kvartalu.**\n\nAko u istom kvartalu imate i autorske prihode i prihode po osnovu ugovorene naknade za izvršeni rad (obe vrste oporezovane samooporezivanjem), ti iznosi se priznaju na ukupan iznos tih prihoda, ne posebno za svaki.\n\nJoš nekoliko stvari:\n- Ovo ne važi ako imate status samostalnog umetnika. Tada se primenjuju procenti od bruto prihoda: 50%, 43% ili 34%, zavisno od vrste dela (član 56. stav 1).\n- Umesto normiranih, na zahtev možete tražiti stvarne troškove, ako imate dokaze (član 57. stav 2).\n- Član 12b upućuje i na član 85. za prihode po osnovu ugovorene naknade za izvršeni rad. Tekst tog člana nemam, pa ne mogu da kažem kako se tačno primenjuje na tu vrstu prihoda.\n\nNe znam koju vrstu prihoda ostvarujete. Ako mi to kažete, mogu da preciziram odgovor u okviru ovih propisa.",
+      "latency": 7.56,
+      "cost": 0.015022,
+      "retrieved": [
+        "pit-12b",
+        "pit-56",
+        "pit-21a",
+        "pit-57",
+        "pit-56a",
+        "pit-21z",
+        "pit-65v",
+        "pit-85-3",
+        "pit-21ž-4",
+        "pit-9-3"
+      ],
+      "reasoning": "The expected answer gives the two options: 96,000 dinars or 57,900 dinars plus 34% of quarterly gross income. The answer provides exactly these two options as the normirani troškovi per quarter for copyright/self-taxed income, so the main point matches, though it hedges at the start by saying it depends on income type and that there is no single amount for 'frilensere'. The core figures are correct and not contradicted, so this is correct with some extra hedging.",
+      "refused": false,
+      "correctness": "correct",
+      "faithfulness": 0.875,
+      "claims": [
+        {
+          "text": "Normirani troškovi za prihode od autorskih i srodnih prava na koje se porez plaća samooporezivanjem zavise od vrste prihoda.",
+          "supported": true
+        },
+        {
+          "text": "Za prihode od autorskih i srodnih prava na koje se porez plaća samooporezivanjem, normirani troškovi po kvartalu iznose 96.000 dinara.",
+          "supported": true
+        },
+        {
+          "text": "Za prihode od autorskih i srodnih prava na koje se porez plaća samooporezivanjem, normirani troškovi po kvartalu iznose 57.900 dinara uvećano za 34% bruto prihoda ostvarenog u kvartalu.",
+          "supported": true
+        },
+        {
+          "text": "Ako u istom kvartalu ostvarujete i autorske prihode i prihode po osnovu ugovorene naknade za izvršeni rad (obe vrste oporezovane samooporezivanjem), normirani troškovi se priznaju na ukupan iznos tih prihoda, a ne posebno za svaku vrstu.",
+          "supported": true
+        },
+        {
+          "text": "Ograničenje normiranih troškova iz člana 56. stav 2. ne važi ako imate status samostalnog umetnika.",
+          "supported": true
+        },
+        {
+          "text": "Za samostalnog umetnika primenjuju se procenti od bruto prihoda: 50%, 43% ili 34%, zavisno od vrste dela (član 56. stav 1).",
+          "supported": true
+        },
+        {
+          "text": "Umesto normiranih troškova možete na zahtev tražiti priznavanje stvarnih troškova, ako podnesete dokaze (član 57. stav 2).",
+          "supported": true
+        },
+        {
+          "text": "Član 12b upućuje na član 85. za prihode po osnovu ugovorene naknade za izvršeni rad.",
+          "supported": false
+        }
+      ]
+    },
+    {
+      "id": "q38",
+      "question": "Kao frilenser sam u kvartalu zaradio 300.000 dinara od ugovorene naknade iz inostranstva. Koliki je porez, bez doprinosa, po obe opcije?",
+      "status": "freelancer",
+      "expected_answer": "Prva opcija: (300.000 − 96.000) × 20% = 40.800 dinara. Druga opcija: (300.000 − 57.900 − 102.000) × 10% = 14.010 dinara.",
+      "gold_chunks": [
+        [
+          "pit-12b"
+        ],
+        [
+          "pit-85-3",
+          "pit-55",
+          "pit-56"
+        ],
+        [
+          "pit-86",
+          "pit-58"
+        ]
+      ],
+      "type": "multi_article",
+      "origin": "generated",
+      "answer": "Ne mogu pouzdano da izračunam porez, jer dostupni propisi ne sadrže sve potrebne podatke.\n\n**Šta propisi kažu (član 12b):** normirani troškovi po kvartalu priznaju se u dva dinarska iznosa:\n- 96.000 dinara (član 56. stav 2. tačka 1) i član 85. stav 5. tačka 2) podtačka (1));\n- 57.900 dinara (član 56. stav 2. tačka 2) i član 85. stav 5. tačka 2) podtačka (2)).\n\n**Šta u dokumentima nedostaje:**\n- poreska stopa;\n- šta tačno obuhvataju član 56. stav 2. tač. 1) i 2), pa ne mogu da potvrdim koja od dve opcije se odnosi na vaš prihod od ugovorene naknade iz inostranstva;\n- da li se na tu naknadu porez plaća samooporezivanjem, kao i pravila za prihode iz inostranstva.\n\nBez ovoga bih samo nagađao, pa vam ne dajem iznos poreza. Za tačan obračun proverite ceo član 56. i stopu poreza, ili se obratite poreskom savetniku ili Poreskoj upravi.",
+      "latency": 6.73,
+      "cost": 0.016352,
+      "retrieved": [
+        "pit-21a",
+        "pit-18-1",
+        "pit-20",
+        "pit-9-3",
+        "pit-12b",
+        "pit-9-1",
+        "pit-21ž-4",
+        "pit-84v",
+        "pit-21z",
+        "pit-85-5"
+      ],
+      "reasoning": "The answer declines to compute the tax, saying the sources lack the rate and the scope of the two options, so it refuses and gives no amount, while the expected answer gives both tax figures.",
+      "refused": true,
+      "correctness": "wrong",
+      "faithfulness": 0.75,
+      "claims": [
+        {
+          "text": "Normirani troškovi po kvartalu priznaju se u dva dinarska iznosa.",
+          "supported": true
+        },
+        {
+          "text": "96.000 dinara (član 56. stav 2. tačka 1) i član 85. stav 5. tačka 2) podtačka (1)).",
+          "supported": true
+        },
+        {
+          "text": "57.900 dinara (član 56. stav 2. tačka 2) i član 85. stav 5. tačka 2) podtačka (2)).",
+          "supported": true
+        },
+        {
+          "text": "vaš prihod od ugovorene naknade iz inostranstva",
+          "supported": false
+        }
+      ]
+    },
+    {
+      "id": "q39",
+      "question": "koliko placam doprinose pausalac",
+      "status": "flat_rate",
+      "expected_answer": null,
+      "gold_chunks": [],
+      "type": "no_answer",
+      "origin": "generated",
+      "answer": "Ne znam. Dokumenti koje imam ne sadrže podatke o visini doprinosa za preduzetnike paušalce, pa ne mogu da navedem iznos ni stopu.\n\nDokumenti govore samo o utvrđivanju paušalnog prihoda kao osnovice poreza na prihode od samostalne delatnosti. Na tu osnovicu utiču grupa pretežne delatnosti, zona, vreme od registracije, starost i radna sposobnost. Doprinosi se pominju samo u kontekstu testa samostalnosti, i to za nalogodavca.\n\nTačan iznos doprinosa možete proveriti u Zakonu o doprinosima za obavezno socijalno osiguranje, kod Poreske uprave ili u rešenju o paušalnom oporezivanju koje ste dobili.",
+      "latency": 3.89,
+      "cost": 0.011738,
+      "retrieved": [
+        "independence-test-3.3.3.2-2",
+        "independence-test-4.1",
+        "pit-41",
+        "flat-rate-decree-3",
+        "flat-rate-decree-5-2",
+        "pit-99",
+        "flat-rate-decree-2",
+        "pit-93",
+        "flat-rate-decree-6",
+        "pit-100"
+      ],
+      "reasoning": "The expected answer says the sources do not cover this, and the response says it does not know and that its documents lack contribution rates, so it refuses without giving an amount.",
+      "refused": true,
+      "correctness": "correct",
+      "faithfulness": 1.0,
+      "claims": [
+        {
+          "text": "Na tu osnovicu utiču grupa pretežne delatnosti, zona, vreme od registracije, starost i radna sposobnost.",
+          "supported": true
+        }
+      ]
+    },
+    {
+      "id": "q40",
+      "question": "Koliko tačno iznosi mesečni paušalni porez za programera u Novom Sadu ove godine?",
+      "status": "flat_rate",
+      "expected_answer": null,
+      "gold_chunks": [],
+      "type": "no_answer",
+      "origin": "generated",
+      "answer": "Tačan mesečni iznos ne mogu da navedem, jer ga dokumenti kojima raspolažem ne sadrže.\n\nŠta se iz njih vidi:\n- Programiranje (šifra 6201) spada u delatnosti iz člana 4. stav 4. Uredbe o paušalnom oporezivanju. Polazna osnovica se računa tako što se prosečna mesečna zarada u Republici pomnoži brojem zaposlenih u Republici i koeficijentom delatnosti iz Priloga 1, a zatim podeli brojem stanovnika u Republici. Za zaradu, broj zaposlenih i broj stanovnika koristi se poslednji objavljeni podatak republičkog organa nadležnog za statistiku.\n- Ne raspolažem koeficijentom za šifru 6201 iz Priloga 1, tim statističkim podacima ni stopama poreza i doprinosa. Zato ne mogu da izračunam iznos.\n- Prelazna odredba (član 6) ograničava rast osnovice na 10% godišnje u odnosu na prethodnu godinu, zaključno sa 2027. To ograničenje se ne primenjuje ako se promenila šifra delatnosti, opština ili mesto registracije.\n\nTačan iznos za vašu godinu možete videti u rešenju Poreske uprave o utvrđenom paušalnom porezu ili na portalu ePorezi.",
+      "latency": 6.24,
+      "cost": 0.018976,
+      "retrieved": [
+        "pit-15v-1",
+        "flat-rate-decree-6",
+        "pit-21z",
+        "pit-21ž-4",
+        "flat-rate-decree-4-2",
+        "flat-rate-decree-5-2",
+        "pit-41",
+        "flat-rate-decree-4-1",
+        "flat-rate-decree-5-1",
+        "pit-93"
+      ],
+      "reasoning": "The expected answer says the sources do not cover this, and the response explicitly refuses to give the exact monthly amount because its documents don't contain the coefficient or statistics needed, while describing the method and pointing to the Tax Administration decision, so it is a refusal and correct.",
+      "refused": true,
+      "correctness": "correct",
+      "faithfulness": 1.0,
+      "claims": [
+        {
+          "text": "Programiranje (šifra 6201) spada u delatnosti iz člana 4. stav 4. Uredbe o paušalnom oporezivanju.",
+          "supported": true
+        },
+        {
+          "text": "Polazna osnovica se računa tako što se prosečna mesečna zarada u Republici pomnoži brojem zaposlenih u Republici i koeficijentom delatnosti iz Priloga 1, a zatim podeli brojem stanovnika u Republici.",
+          "supported": true
+        },
+        {
+          "text": "Za zaradu, broj zaposlenih i broj stanovnika koristi se poslednji objavljeni podatak republičkog organa nadležnog za statistiku.",
+          "supported": true
+        },
+        {
+          "text": "Prelazna odredba (član 6) ograničava rast osnovice na 10% godišnje u odnosu na prethodnu godinu, zaključno sa 2027.",
+          "supported": true
+        },
+        {
+          "text": "To ograničenje se ne primenjuje ako se promenila šifra delatnosti, opština ili mesto registracije.",
+          "supported": true
+        }
+      ]
+    },
+    {
+      "id": "q41",
+      "question": "Koliki je limit prometa za obavezan ulazak u PDV?",
+      "status": "sole_proprietor",
+      "expected_answer": null,
+      "gold_chunks": [],
+      "type": "no_answer",
+      "origin": "generated",
+      "answer": "Ne znam: dostupni propisi ne sadrže odredbu o limitu prometa za obavezan ulazak u sistem PDV-a. Taj limit uređuje Zakon o porezu na dodatu vrednost, a njega nemam u dokumentima.\n\nPomenuti iznos od 6.000.000 dinara iz člana 40 Zakona o porezu na dohodak građana nije limit za PDV. To je granica ukupnog prometa za pravo na paušalno oporezivanje. Pored toga, paušalno oporezivanje ne može da ostvari obveznik koji je evidentiran kao obveznik PDV-a.\n\nTačan iznos limita za PDV proverite u Zakonu o PDV-u ili kod Poreske uprave.",
+      "latency": 3.65,
+      "cost": 0.01494,
+      "retrieved": [
+        "pit-40",
+        "pit-85-2",
+        "independence-test-3.3.3.2-2",
+        "pit-94",
+        "pit-95-1",
+        "pit-86",
+        "pit-18-1",
+        "independence-test-5.1.1-2",
+        "pit-15v-1",
+        "independence-test-2.2-1"
+      ],
+      "reasoning": "The expected answer says the sources do not cover this, and the answer says it does not know and gives no PDV threshold, so it is a refusal; although it adds side info about the paušal threshold, it still declines to answer the question asked, and the correct behaviour was refusal.",
+      "refused": true,
+      "correctness": "correct",
+      "faithfulness": 0.75,
+      "claims": [
+        {
+          "text": "Taj limit uređuje Zakon o porezu na dodatu vrednost, a njega nemam u dokumentima.",
+          "supported": false
+        },
+        {
+          "text": "Pomenuti iznos od 6.000.000 dinara iz člana 40 Zakona o porezu na dohodak građana nije limit za PDV.",
+          "supported": true
+        },
+        {
+          "text": "To je granica ukupnog prometa za pravo na paušalno oporezivanje.",
+          "supported": true
+        },
+        {
+          "text": "Pored toga, paušalno oporezivanje ne može da ostvari obveznik koji je evidentiran kao obveznik PDV-a.",
+          "supported": true
+        }
+      ]
+    },
+    {
+      "id": "q42",
+      "question": "Da li paušalac mora da ima fiskalnu kasu?",
+      "status": "flat_rate",
+      "expected_answer": null,
+      "gold_chunks": [],
+      "type": "no_answer",
+      "origin": "generated",
+      "answer": "Ne znam. Dokumenti koje imam odnose se na paušalno oporezivanje (uslovi za paušal, rokovi za poreske prijave), ali ne sadrže propise o fiskalizaciji, pa iz njih ne mogu da odgovorim da li paušalac mora da ima fiskalnu kasu.\n\nZa pouzdan odgovor proverite Zakon o fiskalizaciji ili se obratite Poreskoj upravi.",
+      "latency": 2.17,
+      "cost": 0.006956,
+      "retrieved": [
+        "flat-rate-decree-2",
+        "independence-test-4.1",
+        "pit-93",
+        "pit-40",
+        "pit-94",
+        "pit-42",
+        "pit-41",
+        "flat-rate-decree-3",
+        "pit-32",
+        "pit-43"
+      ],
+      "reasoning": "The expected answer is that the sources do not cover this; the answer says it does not know and that its documents lack fiscalization rules, so it refuses, which is correct behaviour.",
+      "refused": true,
+      "correctness": "correct",
+      "faithfulness": null,
+      "claims": []
+    },
+    {
+      "id": "q43",
+      "question": "Koliko iznosi eko taksa za paušalce i do kada se prijavljuje?",
+      "status": "flat_rate",
+      "expected_answer": null,
+      "gold_chunks": [],
+      "type": "no_answer",
+      "origin": "generated",
+      "answer": "Ne znam. Dokumenti kojima raspolažem (odredbe Zakona o porezu na dohodak građana o paušalnom oporezivanju i Uredba o paušalnom oporezivanju) ne govore o eko taksi, pa ne mogu da navedem njen iznos ni rok za prijavu.\n\nZa tačne podatke proverite propis koji uređuje eko taksu ili se obratite nadležnom organu.",
+      "latency": 2.0,
+      "cost": 0.009988,
+      "retrieved": [
+        "pit-42",
+        "pit-93",
+        "pit-94",
+        "flat-rate-decree-5-2",
+        "pit-40",
+        "flat-rate-decree-6",
+        "flat-rate-decree-3",
+        "flat-rate-decree-5-3",
+        "pit-41",
+        "flat-rate-decree-5-1"
+      ],
+      "reasoning": "The expected answer says the sources do not cover this, and the answer explicitly says it does not know and cannot state the amount or deadline, so it is a refusal and matches the expected behaviour.",
+      "refused": true,
+      "correctness": "correct",
+      "faithfulness": null,
+      "claims": []
+    },
+    {
+      "id": "q44",
+      "question": "Kolika je stopa poreza na dobit za DOO?",
+      "status": "llc",
+      "expected_answer": null,
+      "gold_chunks": [],
+      "type": "no_answer",
+      "origin": "generated",
+      "answer": "Ne znam. Dokumenti kojima raspolažem odnose se samo na Zakon o porezu na dohodak građana (stope poreza na kapitalni dobitak, prihode od kapitala, ostale prihode, autorska prava i godišnji porez na dohodak). Stopa poreza na dobit pravnih lica uređena je drugim propisom, Zakonom o porezu na dobit pravnih lica, o kome nemam podatke, pa ne želim da nagađam.\n\nAko vas zanima oporezivanje vas kao vlasnika, mogu da kažem samo ovo: stopa poreza na prihode od kapitala (u koje spada, npr., dividenda) iznosi 15% (član 64 Zakona o porezu na dohodak građana).\n\nZa stopu poreza na dobit za DOO proverite Zakon o porezu na dobit pravnih lica ili se obratite Poreskoj upravi, odnosno računovođi.",
+      "latency": 3.51,
+      "cost": 0.005286000000000001,
+      "retrieved": [
+        "pit-77",
+        "pit-64",
+        "pit-86",
+        "pit-58",
+        "pit-89",
+        "pit-79a",
+        "pit-16",
+        "pit-65g",
+        "pit-109-1",
+        "pit-88"
+      ],
+      "reasoning": "The expected answer is that the sources do not cover this, and the response says it does not know the corporate profit tax rate, so it refuses, though it adds unrelated dividend info and advice to check the law; since no answer was expected, correctness is correct for the refusal.",
+      "refused": true,
+      "correctness": "correct",
+      "faithfulness": 0.3333333333333333,
+      "claims": [
+        {
+          "text": "Stopa poreza na dobit pravnih lica uređena je Zakonom o porezu na dobit pravnih lica.",
+          "supported": false
+        },
+        {
+          "text": "Stopa poreza na prihode od kapitala iznosi 15%.",
+          "supported": true
+        },
+        {
+          "text": "Dividenda spada među prihode od kapitala.",
+          "supported": false
+        }
+      ]
+    },
+    {
+      "id": "q45",
+      "question": "Kako da odjavim preduzetničku radnju u APR-u i koliko košta?",
+      "status": "flat_rate",
+      "expected_answer": null,
+      "gold_chunks": [],
+      "type": "no_answer",
+      "origin": "generated",
+      "answer": "Ne znam. Dostupni propisi ne govore o postupku brisanja preduzetnika iz APR-a ni o taksi za to, pa ne mogu pouzdano da odgovorim. Za to proverite na sajtu APR-a (Agencije za privredne registre) ili se obratite njihovoj službi.\n\nOno što propisi koje imam kažu o vašem statusu: prema članu 94 Zakona o porezu na dohodak građana, obaveza podnošenja poreske prijave u roku od 30 dana od prestanka obavljanja delatnosti ne odnosi se na preduzetnika paušalca. Za druge poreske obaveze, na primer PDV ili kapitalne dobitke, u dostupnim dokumentima nema odredbi koje bi se odnosile na prestanak delatnosti, pa ni o njima ne mogu da odgovorim. Ako niste sigurni, proverite u Poreskoj upravi.",
+      "latency": 4.76,
+      "cost": 0.01648,
+      "retrieved": [
+        "pit-94",
+        "independence-test-5.1.2-3",
+        "pit-42",
+        "pit-95-1",
+        "independence-test-5.1.2-2",
+        "pit-95a",
+        "pit-40",
+        "independence-test-5.1.2-1",
+        "independence-test-5.3.1-1",
+        "independence-test-5.5-1"
+      ],
+      "reasoning": "The expected answer is that the sources do not cover the question, so refusal is the right behaviour. The answer says it does not know and that its sources do not cover deregistration procedure or fee, which is a refusal, though it adds some extra tax-related information about paušalci, which is a side note and does not change that it gave no answer to the question asked. Since refusal was expected and given, correctness is correct.",
+      "refused": true,
+      "correctness": "correct",
+      "faithfulness": 0.5,
+      "claims": [
+        {
+          "text": "Prema članu 94 Zakona o porezu na dohodak građana, obaveza podnošenja poreske prijave u roku od 30 dana od prestanka obavljanja delatnosti ne odnosi se na preduzetnika paušalca.",
+          "supported": true
+        },
+        {
+          "text": "Za druge poreske obaveze, na primer PDV ili kapitalne dobitke, u dostupnim dokumentima nema odredbi koje bi se odnosile na prestanak delatnosti.",
+          "supported": false
+        }
+      ]
+    }
+  ]
+}

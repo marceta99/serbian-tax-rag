@@ -2,6 +2,7 @@
 
 uv run python -m taxrag.eval.run --mode baseline   (Claude alone, M3)
 uv run python -m taxrag.eval.run --mode v1         (bge-m3 + numpy + Claude, M4)
+uv run python -m taxrag.eval.run --mode pgvector   (bge-m3 + pgvector with status filter + Claude, M5)
 Add --regrade after changing the judge: it grades the saved answers again and asks only
 the questions whose text has changed.
 """
@@ -18,6 +19,7 @@ from taxrag.answer import RULES, ask, rag_prompt, today
 from taxrag.embed import BgeM3Embedder, chunk_vectors, load_chunks
 from taxrag.eval.judge import check_faithfulness, faithfulness, grade_answer
 from taxrag.eval.metrics import answer_metrics, retrieval_metrics
+from taxrag import store
 from taxrag.store_numpy import search
 
 TESTSET = Path("eval/testset.jsonl")
@@ -51,6 +53,24 @@ def v1(questions: list[dict]):
         q["id"]: [chunks[row]["id"] for row, _ in search(vectors, query, RETRIEVED)]
         for q, query in zip(questions, queries, strict=True)
     }
+    return answer_from(found)
+
+
+def pgvector(questions: list[dict]):
+    """Like v1, but the search runs in Postgres and keeps only chunks for the question's status
+    that are in force today. Needs `uv run python -m taxrag.store` first.
+    """
+    queries = BgeM3Embedder().embed([q["question"] for q in questions])
+    with store.connect() as conn:
+        found = {
+            q["id"]: [chunk_id for chunk_id, _ in store.search(conn, query, RETRIEVED, q["status"])]
+            for q, query in zip(questions, queries, strict=True)
+        }
+    return answer_from(found)
+
+
+def answer_from(found: dict[str, list[str]]):
+    """Claude answers from the top 5 of the chunks already found for each question."""
 
     def answer(client: Anthropic, question: dict) -> dict:
         retrieved = found[question["id"]]
@@ -61,7 +81,7 @@ def v1(questions: list[dict]):
     return answer
 
 
-MODES = {"baseline": (baseline, "m3-baseline"), "v1": (v1, "m4")}
+MODES = {"baseline": (baseline, "m3-baseline"), "v1": (v1, "m4"), "pgvector": (pgvector, "m5")}
 
 
 def main() -> None:
